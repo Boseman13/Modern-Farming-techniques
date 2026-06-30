@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KrishiVision — Smart Farming India</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;600;700&family=Noto+Sans+Devanagari:wght@400;600;700&display=swap');
+
+:root {
+  --forest: #1a3a2a;
+  --deep: #0d2218;
+  --leaf: #2d6a4f;
+  --lime: #52b788;
+  --spring: #74c69d;
+  --mist: #b7e4c7;
+  --cream: #f0f7ee;
+  --gold: #d4a017;
+  --amber: #e8a020;
+  --soil: #7c4f2a;
+  --clay: #a0522d;
+  --white: #ffffff;
+  --text-dark: #0d1f15;
+  --text-mid: #2d4a38;
+  --text-light: #5a7a66;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Inter', sans-serif;
+  background: var(--cream);
+  color: var(--text-dark);
+  overflow-x: hidden;
+}
+
+body.mr { font-family: 'Noto Sans Devanagari', 'Inter', sans-serif; }
+
+/* ── NAVBAR ── */
+#navbar {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  background: rgba(13,34,24,0.97);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(82,183,136,0.3);
+  padding: 0 2rem;
+  height: 64px;
+  display: flex; align-items: center; justify-content: space-between;
+  transition: all 0.3s;
+}
+.nav-brand {
+  display: flex; align-items: center; gap: 10px;
+  font-family: 'Playfair Display', serif;
+  font-size: 1.4rem; font-weight: 900;
+  color: var(--spring);
+  text-decoration: none;
+}
+.nav-brand span { color: var(--gold); }
+.nav-brand .leaf-icon { font-size: 1.6rem; }
+
+.nav-links {
+  display: flex; gap: 0.2rem; list-style: none;
+}
+.nav-links a {
+  color: var(--mist); text-decoration: none;
+  padding: 0.4rem 0.9rem; border-radius: 6px;
+  font-size: 0.85rem; font-weight: 500;
+  transition: all 0.2s;
+}
+.nav-links a:hover { background: rgba(82,183,136,0.15); color: var(--spring); }
+
+.nav-right { display: flex; align-items: center; gap: 1rem; }
+
+.lang-switch {
+  display: flex; align-items: center; gap: 0;
+  background: rgba(255,255,255,0.08);
+  border-radius: 20px; overflow: hidden;
+  border: 1px solid rgba(82,183,136,0.3);
+}
+.lang-btn {
+  padding: 0.35rem 0.9rem;
+  background: transparent;
+  border: none; cursor: pointer;
+  font-size: 0.8rem; font-weight: 600;
+  color: var(--mist);
+  transition: all 0.2s;
+}
+.lang-btn.active {
+  background: var(--lime);
+  color: var(--deep);
+}
+
+/* ── HERO ── */
+#hero {
+  min-height: 100vh;
+  background: linear-gradient(160deg, var(--deep) 0%, var(--forest) 40%, #1e4d33 70%, #2d6a4f 100%);
+  position: relative; overflow: hidden;
+  display: flex; align-items: center;
+  padding: 80px 2rem 2rem;
+}
+
+.hero-particles {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none;
+}
+.particle {
+  position: absolute;
+  width: 4px; height: 4px;
+  background: var(--spring);
+  border-radius: 50%;
+  opacity: 0;
+  animation: float-up linear infinite;
+}
+@keyframes float-up {
+  0% { opacity: 0; transform: translateY(100vh) scale(0); }
+  10% { opacity: 0.6; }
+  90% { opacity: 0.3; }
+  100% { opacity: 0; transform: translateY(-20vh) scale(1.5); }
+}
+
+.hero-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 4rem; align-items: center;
+  max-width: 1200px; margin: 0 auto; width: 100%;
+  position: relative; z-index: 1;
+}
+
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: rgba(82,183,136,0.15);
+  border: 1px solid rgba(82,183,136,0.4);
+  border-radius: 20px;
+  padding: 0.4rem 1rem;
+  font-size: 0.8rem; font-weight: 600;
+  color: var(--spring); letter-spacing: 0.05em;
+  text-transform: uppercase;
+  margin-bottom: 1.5rem;
+  animation: fade-in 0.8s ease forwards;
+}
+
+.hero-headline {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.5rem, 5vw, 4rem);
+  font-weight: 900;
+  color: var(--white);
+  line-height: 1.1;
+  margin-bottom: 1.5rem;
+  animation: slide-up 0.8s ease 0.2s both;
+}
+.hero-headline .accent { color: var(--gold); display: block; }
+
+.hero-desc {
+  color: var(--mist);
+  font-size: 1.05rem;
+  line-height: 1.7;
+  margin-bottom: 2.5rem;
+  animation: slide-up 0.8s ease 0.4s both;
+}
+
+.hero-ctas {
+  display: flex; gap: 1rem; flex-wrap: wrap;
+  animation: slide-up 0.8s ease 0.6s both;
+}
+
+.btn-primary {
+  padding: 0.85rem 2rem;
+  background: linear-gradient(135deg, var(--lime), var(--spring));
+  color: var(--deep);
+  border: none; border-radius: 10px;
+  font-weight: 700; font-size: 0.95rem;
+  cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.3s;
+  box-shadow: 0 4px 20px rgba(82,183,136,0.4);
+}
+.btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(82,183,136,0.5); }
+
+.btn-outline {
+  padding: 0.85rem 2rem;
+  background: transparent;
+  color: var(--spring);
+  border: 2px solid var(--spring);
+  border-radius: 10px;
+  font-weight: 600; font-size: 0.95rem;
+  cursor: pointer; text-decoration: none;
+  display: inline-flex; align-items: center; gap: 8px;
+  transition: all 0.3s;
+}
+.btn-outline:hover { background: rgba(82,183,136,0.1); transform: translateY(-2px); }
+
+.hero-visual {
+  animation: fade-in 1s ease 0.5s both;
+}
+
+.stats-grid {
+  display: grid; grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+.stat-card {
+  background: rgba(255,255,255,0.07);
+  border: 1px solid rgba(82,183,136,0.2);
+  border-radius: 16px;
+  padding: 1.5rem;
+  text-align: center;
+  backdrop-filter: blur(10px);
+  transition: all 0.3s;
+}
+.stat-card:hover { background: rgba(255,255,255,0.12); transform: translateY(-4px); }
+.stat-num { font-size: 2.2rem; font-weight: 800; color: var(--gold); font-family: 'Playfair Display', serif; }
+.stat-label { font-size: 0.8rem; color: var(--mist); margin-top: 4px; }
+
+/* ── SECTION BASE ── */
+section { padding: 80px 2rem; }
+
+.section-container { max-width: 1200px; margin: 0 auto; }
+
+.section-header {
+  text-align: center;
+  margin-bottom: 4rem;
+}
+
+.section-eyebrow {
+  display: inline-block;
+  font-size: 0.75rem; font-weight: 700;
+  letter-spacing: 0.1em; text-transform: uppercase;
+  color: var(--lime);
+  margin-bottom: 1rem;
+  padding: 0.3rem 1rem;
+  background: rgba(82,183,136,0.1);
+  border-radius: 20px;
+}
+
+.section-title {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(1.8rem, 3vw, 2.8rem);
+  font-weight: 700;
+  color: var(--forest);
+  margin-bottom: 1rem;
+}
+
+.section-subtitle {
+  color: var(--text-light);
+  font-size: 1rem;
+  max-width: 600px;
+  margin: 0 auto;
+  line-height: 1.7;
+}
+
+/* ── NAV TABS ── */
+.tab-nav {
+  display: flex; gap: 0.5rem; flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 2.5rem;
+  background: rgba(13,34,24,0.05);
+  border-radius: 16px;
+  padding: 0.5rem;
+}
+
+.tab-btn {
+  padding: 0.6rem 1.4rem;
+  border: none;
+  background: transparent;
+  color: var(--text-mid);
+  border-radius: 10px;
+  font-weight: 600; font-size: 0.88rem;
+  cursor: pointer;
+  transition: all 0.3s;
+  white-space: nowrap;
+}
+.tab-btn.active {
+  background: var(--forest);
+  color: var(--white);
+  box-shadow: 0 4px 16px rgba(13,34,24,0.3);
+}
+.tab-btn:hover:not(.active) { background: rgba(45,106,79,0.1); }
+
+.tab-content { display: none; animation: fade-in 0.5s ease; }
+.tab-content.active { display: block; }
+
+/* ── TECHNIQUE CARD ── */
+.technique-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 2rem;
+  box-shadow: 0 4px 24px rgba(13,34,24,0.08);
+  border: 1px solid rgba(45,106,79,0.1);
+  transition: all 0.3s;
+}
+.technique-card:hover { box-shadow: 0 12px 40px rgba(13,34,24,0.15); transform: translateY(-2px); }
+
+.technique-header {
+  background: linear-gradient(135deg, var(--forest), var(--leaf));
+  padding: 2rem 2.5rem;
+  display: flex; align-items: flex-start; gap: 1.5rem;
+  cursor: pointer;
+  position: relative;
+}
+.technique-icon {
+  width: 60px; height: 60px;
+  background: rgba(255,255,255,0.15);
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 1.8rem;
+  flex-shrink: 0;
+}
+.technique-header-text { flex: 1; }
+.technique-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.5rem; font-weight: 700;
+  color: var(--white);
+  margin-bottom: 0.4rem;
+}
+.technique-tagline { color: var(--mist); font-size: 0.9rem; }
+.technique-toggle {
+  color: var(--mist); font-size: 1.5rem;
+  transition: transform 0.3s;
+  align-self: center;
+}
+.technique-header.open .technique-toggle { transform: rotate(180deg); }
+
+.technique-meta {
+  display: flex; flex-wrap: wrap; gap: 1rem;
+  padding: 1.5rem 2.5rem;
+  background: var(--cream);
+  border-bottom: 1px solid rgba(45,106,79,0.1);
+}
+.meta-badge {
+  display: flex; align-items: center; gap: 6px;
+  background: var(--white);
+  border: 1px solid rgba(45,106,79,0.2);
+  border-radius: 8px;
+  padding: 0.4rem 0.8rem;
+  font-size: 0.82rem;
+}
+.meta-badge .icon { font-size: 1rem; }
+.meta-badge strong { color: var(--forest); }
+.meta-badge span { color: var(--text-light); }
+
+.technique-body {
+  padding: 2.5rem;
+  display: none;
+}
+.technique-body.open { display: block; }
+
+.technique-body h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 1.2rem; font-weight: 700;
+  color: var(--forest);
+  margin: 2rem 0 1rem;
+  padding-left: 1rem;
+  border-left: 3px solid var(--lime);
+}
+.technique-body h3:first-child { margin-top: 0; }
+
+.technique-body p {
+  color: var(--text-mid);
+  line-height: 1.8;
+  margin-bottom: 1.2rem;
+  font-size: 0.97rem;
+}
+
+.info-grid {
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem; margin: 1.5rem 0;
+}
+.info-box {
+  background: var(--cream);
+  border-radius: 12px;
+  padding: 1.2rem;
+  border-left: 3px solid var(--lime);
+}
+.info-box .label { font-size: 0.75rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-light); margin-bottom: 0.4rem; }
+.info-box .value { font-size: 1rem; font-weight: 700; color: var(--forest); }
+
+.equipment-table {
+  width: 100%; border-collapse: collapse;
+  margin: 1.5rem 0;
+  border-radius: 12px; overflow: hidden;
+  font-size: 0.9rem;
+}
+.equipment-table th {
+  background: var(--forest);
+  color: var(--white);
+  padding: 0.8rem 1.2rem;
+  text-align: left; font-weight: 600;
+}
+.equipment-table td {
+  padding: 0.75rem 1.2rem;
+  border-bottom: 1px solid rgba(45,106,79,0.1);
+  color: var(--text-mid);
+}
+.equipment-table tr:nth-child(even) td { background: var(--cream); }
+.equipment-table tr:last-child td { border-bottom: none; }
+
+/* ── SCHEMES SECTION ── */
+#schemes { background: linear-gradient(180deg, var(--cream) 0%, #e8f5e2 100%); }
+
+.scheme-card {
+  background: var(--white);
+  border-radius: 20px;
+  overflow: hidden;
+  margin-bottom: 1.5rem;
+  box-shadow: 0 4px 20px rgba(13,34,24,0.08);
+  border: 1px solid rgba(45,106,79,0.1);
+}
+.scheme-header {
+  display: flex; align-items: center; gap: 1.5rem;
+  padding: 1.8rem 2.5rem;
+  cursor: pointer;
+  background: linear-gradient(135deg, #f0f9f4, #e3f5ea);
+  border-bottom: 2px solid rgba(45,106,79,0.1);
+}
+.scheme-badge {
+  padding: 0.25rem 0.7rem;
+  border-radius: 20px;
+  font-size: 0.72rem; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.05em;
+  white-space: nowrap;
+}
+.badge-central { background: #fff3cd; color: #856404; }
+.badge-state { background: #cff4fc; color: #0c5460; }
+
+.scheme-title { font-size: 1.15rem; font-weight: 700; color: var(--forest); flex: 1; }
+.scheme-toggle { color: var(--leaf); font-size: 1.3rem; transition: transform 0.3s; }
+.scheme-header.open .scheme-toggle { transform: rotate(180deg); }
+
+.scheme-body {
+  padding: 2rem 2.5rem;
+  display: none;
+}
+.scheme-body.open { display: block; }
+
+.scheme-body p { color: var(--text-mid); line-height: 1.8; margin-bottom: 1.2rem; font-size: 0.97rem; }
+.scheme-body h3 { font-family: 'Playfair Display', serif; font-size: 1.1rem; color: var(--forest); margin: 1.5rem 0 0.8rem; }
+
+.benefit-list {
+  list-style: none;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 0.75rem; margin: 1rem 0;
+}
+.benefit-list li {
+  display: flex; align-items: flex-start; gap: 8px;
+  background: var(--cream);
+  padding: 0.75rem 1rem;
+  border-radius: 10px;
+  font-size: 0.9rem; color: var(--text-mid);
+}
+.benefit-list li::before {
+  content: '✓';
+  color: var(--lime);
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+/* ── AGRITECH DASHBOARD ── */
+#agritech { background: var(--deep); }
+#agritech .section-title { color: var(--white); }
+#agritech .section-subtitle { color: var(--mist); }
+#agritech .section-eyebrow { color: var(--gold); background: rgba(212,160,23,0.15); }
+
+.dashboard-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+  margin-bottom: 3rem;
+}
+
+@media (max-width: 900px) { .dashboard-grid { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 600px) { .dashboard-grid { grid-template-columns: 1fr; } }
+
+.dash-card {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(82,183,136,0.2);
+  border-radius: 18px;
+  padding: 1.8rem;
+  transition: all 0.3s;
+}
+.dash-card:hover { background: rgba(255,255,255,0.1); border-color: rgba(82,183,136,0.5); transform: translateY(-3px); }
+.dash-card-icon { font-size: 2rem; margin-bottom: 1rem; }
+.dash-card-title { font-weight: 700; color: var(--spring); font-size: 1rem; margin-bottom: 0.5rem; }
+.dash-card-body { color: var(--mist); font-size: 0.88rem; line-height: 1.6; }
+.dash-card-body p { margin-bottom: 0.5rem; }
+
+.weather-widget {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(82,183,136,0.2);
+  border-radius: 18px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+.weather-title { color: var(--spring); font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem; display: flex; align-items: center; gap: 8px; }
+
+.region-tabs { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1.5rem; }
+.region-tab {
+  padding: 0.4rem 1rem;
+  background: transparent;
+  border: 1px solid rgba(82,183,136,0.3);
+  border-radius: 20px;
+  color: var(--mist);
+  cursor: pointer; font-size: 0.82rem;
+  transition: all 0.2s;
+}
+.region-tab.active { background: var(--lime); border-color: var(--lime); color: var(--deep); }
+
+.weather-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1rem; }
+.weather-day {
+  background: rgba(255,255,255,0.05);
+  border-radius: 12px;
+  padding: 1rem;
+  text-align: center;
+}
+.weather-day .day { font-size: 0.75rem; color: var(--mist); margin-bottom: 0.5rem; }
+.weather-day .icon { font-size: 2rem; margin-bottom: 0.4rem; }
+.weather-day .temp { font-size: 1.1rem; font-weight: 700; color: var(--white); }
+.weather-day .condition { font-size: 0.72rem; color: var(--spring); }
+
+.crop-calendar {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(82,183,136,0.2);
+  border-radius: 18px;
+  padding: 2rem;
+  margin-bottom: 2rem;
+}
+.crop-calendar-title { color: var(--spring); font-weight: 700; font-size: 1.1rem; margin-bottom: 1.5rem; }
+.calendar-row {
+  display: grid; grid-template-columns: 140px 1fr;
+  gap: 1rem; align-items: center; margin-bottom: 0.75rem;
+}
+.crop-name { color: var(--white); font-size: 0.88rem; font-weight: 600; }
+.calendar-bar-track { background: rgba(255,255,255,0.08); border-radius: 20px; height: 28px; position: relative; overflow: hidden; }
+.calendar-bar {
+  position: absolute; height: 100%;
+  border-radius: 20px;
+  display: flex; align-items: center; padding: 0 0.75rem;
+  font-size: 0.72rem; font-weight: 600; color: var(--deep);
+  animation: bar-grow 1s ease 0.5s both;
+}
+@keyframes bar-grow { from { width: 0 !important; opacity: 0; } }
+
+.iot-grid {
+  display: grid; grid-template-columns: repeat(2, 1fr);
+  gap: 1.5rem;
+}
+.iot-blueprint {
+  background: rgba(255,255,255,0.06);
+  border: 1px solid rgba(82,183,136,0.2);
+  border-radius: 18px;
+  padding: 2rem;
+}
+.iot-title { color: var(--gold); font-weight: 700; font-size: 1rem; margin-bottom: 1rem; display: flex; align-items: center; gap: 8px; }
+.iot-step {
+  display: flex; gap: 1rem; align-items: flex-start;
+  margin-bottom: 1rem;
+}
+.iot-step-num {
+  width: 28px; height: 28px;
+  background: linear-gradient(135deg, var(--lime), var(--spring));
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.8rem; font-weight: 700; color: var(--deep);
+  flex-shrink: 0;
+}
+.iot-step-body { color: var(--mist); font-size: 0.87rem; line-height: 1.6; }
+.iot-step-body strong { color: var(--white); }
+
+/* ── FOOTER ── */
+footer {
+  background: var(--deep);
+  padding: 3rem 2rem;
+  border-top: 1px solid rgba(82,183,136,0.2);
+}
+.footer-inner { max-width: 1200px; margin: 0 auto; display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 2rem; }
+.footer-brand { color: var(--mist); font-size: 0.9rem; line-height: 1.7; }
+.footer-brand h3 { font-family: 'Playfair Display', serif; color: var(--spring); margin-bottom: 0.8rem; font-size: 1.2rem; }
+.footer-links h4 { color: var(--spring); margin-bottom: 0.8rem; font-size: 0.9rem; }
+.footer-links a { display: block; color: var(--mist); text-decoration: none; font-size: 0.85rem; margin-bottom: 0.4rem; transition: color 0.2s; }
+.footer-links a:hover { color: var(--lime); }
+.footer-bottom { max-width: 1200px; margin: 2rem auto 0; padding-top: 1.5rem; border-top: 1px solid rgba(82,183,136,0.1); text-align: center; color: var(--text-light); font-size: 0.82rem; }
+
+/* ── ANIMATIONS ── */
+@keyframes fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes slide-up { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+.reveal {
+  opacity: 0; transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+.reveal.visible { opacity: 1; transform: translateY(0); }
+
+/* ── SCROLLBAR ── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--deep); }
+::-webkit-scrollbar-thumb { background: var(--lime); border-radius: 3px; }
+
+/* ── MOBILE ── */
+@media (max-width: 768px) {
+  .hero-grid { grid-template-columns: 1fr; }
+  .stats-grid { grid-template-columns: 1fr 1fr; }
+  .nav-links { display: none; }
+  .footer-inner { grid-template-columns: 1fr; }
+  .weather-grid { grid-template-columns: 1fr 1fr; }
+  .iot-grid { grid-template-columns: 1fr; }
+  .technique-body, .scheme-body { padding: 1.5rem; }
+  .technique-header, .scheme-header { padding: 1.5rem; }
+}
+
+/* ── PROGRESS BAR ── */
+#progress { position: fixed; top: 64px; left: 0; height: 3px; background: linear-gradient(90deg, var(--lime), var(--gold)); z-index: 999; transition: width 0.1s; width: 0; }
+
+.section-divider {
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--lime), var(--gold), var(--lime), transparent);
+  margin: 0;
+}
+</style>
+</head>
+<body>
+
+<div id="progress"></div>
+
+<!-- NAVBAR -->
+<nav id="navbar">
+  <a class="nav-brand" href="#hero">
+    <span class="leaf-icon">🌿</span>
+    Krishi<span>Vision</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#techniques" data-en="Techniques" data-mr="तंत्रज्ञान">Techniques</a></li>
+    <li><a href="#schemes" data-en="Schemes" data-mr="योजना">Schemes</a></li>
+    <li><a href="#agritech" data-en="Agritech" data-mr="अ‍ॅग्रीटेक">Agritech</a></li>
+  </ul>
+  <div class="nav-right">
+    <div class="lang-switch">
+      <button class="lang-btn active" id="btn-en" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" id="btn-mr" onclick="setLang('mr')">मर</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-particles" id="particles"></div>
+  <div class="hero-grid">
+    <div>
+      <div class="hero-eyebrow">🌾 <span data-en="India's Premier Farming Knowledge Hub" data-mr="भारताचे प्रमुख शेती ज्ञान केंद्र">India's Premier Farming Knowledge Hub</span></div>
+      <h1 class="hero-headline">
+        <span data-en="Modern Farming" data-mr="आधुनिक शेती">Modern Farming</span>
+        <span class="accent" data-en="For Every Indian Farmer" data-mr="प्रत्येक भारतीय शेतकऱ्यासाठी">For Every Indian Farmer</span>
+      </h1>
+      <p class="hero-desc" data-en="Explore cutting-edge agricultural techniques, government welfare schemes, smart IoT solutions, and regional climate insights — all in one comprehensive platform built for India's farming community." data-mr="अत्याधुनिक कृषी तंत्रज्ञान, सरकारी कल्याण योजना, स्मार्ट IoT उपाय, आणि प्रादेशिक हवामान माहिती — भारताच्या शेती समुदायासाठी एका सर्वसमावेशक व्यासपीठावर एकत्रित करा.">Explore cutting-edge agricultural techniques, government welfare schemes, smart IoT solutions, and regional climate insights — all in one comprehensive platform built for India's farming community.</p>
+      <div class="hero-ctas">
+        <a href="#techniques" class="btn-primary" data-en="🌱 Explore Techniques" data-mr="🌱 तंत्रे शोधा">🌱 Explore Techniques</a>
+        <a href="#schemes" class="btn-outline" data-en="📋 View Schemes" data-mr="📋 योजना पहा">📋 View Schemes</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="stats-grid">
+        <div class="stat-card"><div class="stat-num">12+</div><div class="stat-label" data-en="Modern Techniques Covered" data-mr="आधुनिक तंत्रे">Modern Techniques Covered</div></div>
+        <div class="stat-card"><div class="stat-num">25+</div><div class="stat-label" data-en="Govt Schemes Detailed" data-mr="सरकारी योजना">Govt Schemes Detailed</div></div>
+        <div class="stat-card"><div class="stat-num">IoT</div><div class="stat-label" data-en="Smart Farm Blueprints" data-mr="स्मार्ट फार्म आराखडा">Smart Farm Blueprints</div></div>
+        <div class="stat-card"><div class="stat-num">2</div><div class="stat-label" data-en="Languages: EN + मराठी" data-mr="भाषा: इंग्रजी + मराठी">Languages: EN + मराठी</div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- TECHNIQUES -->
+<section id="techniques">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow" data-en="Agricultural Sciences" data-mr="कृषी विज्ञान">Agricultural Sciences</div>
+      <h2 class="section-title" data-en="Modern Farming Techniques" data-mr="आधुनिक शेती तंत्रे">Modern Farming Techniques</h2>
+      <p class="section-subtitle" data-en="Comprehensive guides with costs, equipment, space requirements, and step-by-step implementation for each farming method." data-mr="प्रत्येक शेती पद्धतीसाठी खर्च, उपकरणे, जागा आवश्यकता आणि चरण-दर-चरण अंमलबजावणीसह सर्वसमावेशक मार्गदर्शक.">Comprehensive guides with costs, equipment, space requirements, and step-by-step implementation for each farming method.</p>
+    </div>
+
+    <!-- TECHNIQUE 1: HYDROPONICS -->
+    <div class="technique-card reveal">
+      <div class="technique-header" onclick="toggleAccordion(this)">
+        <div class="technique-icon">💧</div>
+        <div class="technique-header-text">
+          <div class="technique-title" data-en="Hydroponics Farming" data-mr="हायड्रोपोनिक शेती">Hydroponics Farming</div>
+          <div class="technique-tagline" data-en="Soil-free, water-based precision agriculture for high yields" data-mr="उच्च उत्पादनासाठी मातीमुक्त, पाण्यावर आधारित शेती">Soil-free, water-based precision agriculture for high yields</div>
+        </div>
+        <div class="technique-toggle">▼</div>
+      </div>
+      <div class="technique-meta">
+        <div class="meta-badge"><span class="icon">📐</span><strong data-en="Space:" data-mr="जागा:">Space:</strong><span data-en="100–1000 sq ft (indoor/outdoor)" data-mr="१००–१००० चौ.फू.">100–1000 sq ft</span></div>
+        <div class="meta-badge"><span class="icon">💰</span><strong data-en="Setup Cost:" data-mr="स्थापना खर्च:">Setup Cost:</strong><span>₹50,000–₹5,00,000</span></div>
+        <div class="meta-badge"><span class="icon">📈</span><strong data-en="ROI Period:" data-mr="परतावा कालावधी:">ROI Period:</strong><span data-en="12–18 months" data-mr="१२–१८ महिने">12–18 months</span></div>
+        <div class="meta-badge"><span class="icon">💧</span><strong data-en="Water Save:" data-mr="पाणी बचत:">Water Save:</strong><span>70%</span></div>
+      </div>
+      <div class="technique-body">
+        <h3 data-en="What is Hydroponics?" data-mr="हायड्रोपोनिक म्हणजे काय?">What is Hydroponics?</h3>
+        <p data-en="Hydroponics is a revolutionary soil-free farming method where plants receive nutrients directly through a water-based nutrient solution. This technique has transformed urban and commercial agriculture across India, allowing farmers to grow crops in limited spaces with dramatically reduced water consumption. The roots of plants are suspended directly in nutrient-rich water or supported by inert growing media like coco peat, perlite, clay pellets, or rockwool. This method ensures that plants receive a perfectly balanced diet of essential minerals including nitrogen, phosphorus, potassium, calcium, magnesium, and trace elements at optimal concentrations, resulting in faster growth rates, higher yields, and superior produce quality." data-mr="हायड्रोपोनिक ही एक क्रांतिकारक मातीमुक्त शेती पद्धत आहे जिथे वनस्पतींना थेट पाण्यावर आधारित पोषण द्रावणाद्वारे पोषक तत्त्वे मिळतात. या तंत्राने भारतभर शहरी आणि व्यावसायिक शेतीचा कायापालट केला आहे, शेतकऱ्यांना मर्यादित जागेत पाण्याच्या कमी वापरासह पिके घेण्याची परवानगी देते.">Hydroponics is a revolutionary soil-free farming method where plants receive nutrients directly through a water-based nutrient solution. This technique has transformed urban and commercial agriculture across India, allowing farmers to grow crops in limited spaces with dramatically reduced water consumption. The roots of plants are suspended directly in nutrient-rich water or supported by inert growing media like coco peat, perlite, clay pellets, or rockwool. This method ensures that plants receive a perfectly balanced diet of essential minerals including nitrogen, phosphorus, potassium, calcium, magnesium, and trace elements at optimal concentrations, resulting in faster growth rates, higher yields, and superior produce quality.</p>
+
+        <p data-en="In India, hydroponics has gained significant traction in states like Maharashtra, Karnataka, Tamil Nadu, and Gujarat. Commercial hydroponic farms are supplying premium lettuce, spinach, basil, tomatoes, bell peppers, cucumbers, and microgreens to luxury hotels, supermarkets, and direct-to-consumer platforms. The absence of soil eliminates soil-borne diseases, dramatically reduces pesticide use, and allows year-round production irrespective of seasonal changes or monsoon variability." data-mr="भारतात, महाराष्ट्र, कर्नाटक, तामिळनाडू आणि गुजरात यांसारख्या राज्यांमध्ये हायड्रोपोनिकने लक्षणीय प्रमाणात लोकप्रियता मिळवली आहे. व्यावसायिक हायड्रोपोनिक फार्म लक्झरी हॉटेल, सुपरमार्केट आणि थेट ग्राहक प्लॅटफॉर्मला प्रीमियम लेट्यूस, पालक, बेसिल, टोमॅटो, सिमला मिरची, काकडी आणि मायक्रोग्रीन पुरवत आहेत.">In India, hydroponics has gained significant traction in states like Maharashtra, Karnataka, Tamil Nadu, and Gujarat. Commercial hydroponic farms are supplying premium lettuce, spinach, basil, tomatoes, bell peppers, cucumbers, and microgreens to luxury hotels, supermarkets, and direct-to-consumer platforms. The absence of soil eliminates soil-borne diseases, dramatically reduces pesticide use, and allows year-round production irrespective of seasonal changes or monsoon variability.</p>
+
+        <h3 data-en="Types of Hydroponic Systems" data-mr="हायड्रोपोनिक प्रणालींचे प्रकार">Types of Hydroponic Systems</h3>
+        <p data-en="There are six primary hydroponic systems, each suitable for different crops and budgets. (1) Nutrient Film Technique (NFT): A thin film of nutrient solution flows continuously over plant roots in sloped channels. Best for leafy greens and herbs. Low water usage, easy to scale. (2) Deep Water Culture (DWC): Plant roots are suspended in nutrient-rich, oxygenated water. Requires air pumps. Ideal for lettuce, basil, herbs. Fast growth. (3) Drip System: Nutrient solution is dripped onto the base of each plant. Most common commercial system. Suitable for tomatoes, peppers, cucumbers. (4) Kratky Method: Passive, no-pump system — a gap between water and roots allows oxygen absorption. Best for beginners. Low cost. (5) Ebb and Flow (Flood and Drain): Growing trays are periodically flooded with nutrient solution, then drained. Versatile for most crops. (6) Aeroponics: Roots are misted with nutrient solution. Highest yields and oxygen levels but most expensive setup." data-mr="सहा प्राथमिक हायड्रोपोनिक प्रणाली आहेत, प्रत्येक वेगवेगळ्या पिके आणि बजेटसाठी योग्य. (१) न्यूट्रिएंट फिल्म टेक्निक (NFT): पोषण द्रावणाची पातळ फिल्म सातत्याने झुकलेल्या चॅनेलमधील वनस्पतींच्या मुळांवर वाहते. (२) डीप वॉटर कल्चर (DWC): वनस्पतींची मुळे पोषण-समृद्ध, ऑक्सिजनयुक्त पाण्यात निलंबित केली जातात.">There are six primary hydroponic systems. (1) Nutrient Film Technique (NFT) — a thin film of nutrient solution flows over roots in sloped channels, best for leafy greens. (2) Deep Water Culture (DWC) — roots suspended in oxygenated water, ideal for lettuce and herbs. (3) Drip System — nutrient solution dripped to plant base, most common commercially. (4) Kratky Method — passive no-pump system, best for beginners. (5) Ebb and Flow — trays periodically flooded and drained. (6) Aeroponics — roots misted with nutrients, highest yields but costliest.</p>
+
+        <h3 data-en="Space & Infrastructure Requirements" data-mr="जागा आणि पायाभूत सुविधा आवश्यकता">Space & Infrastructure Requirements</h3>
+        <div class="info-grid">
+          <div class="info-box"><div class="label" data-en="Minimum Area" data-mr="किमान क्षेत्र">Minimum Area</div><div class="value">100 sq ft</div></div>
+          <div class="info-box"><div class="label" data-en="Commercial Area" data-mr="व्यावसायिक क्षेत्र">Commercial Area</div><div class="value">1,000–5,000 sq ft</div></div>
+          <div class="info-box"><div class="label" data-en="Vertical Layers" data-mr="उभ्या थरांची संख्या">Vertical Layers</div><div class="value">3–5 layers</div></div>
+          <div class="info-box"><div class="label" data-en="Crop Cycles/Year" data-mr="पीक चक्र/वर्ष">Crop Cycles/Year</div><div class="value">6–12</div></div>
+        </div>
+        <p data-en="A basic home or hobby hydroponic setup requires just 100 sq ft and can be established in a spare room, balcony, terrace, or greenhouse. Commercial operations typically require 1,000 to 5,000 sq ft with proper climate control. The key infrastructure includes a growing structure (racks or channels), a reservoir for nutrient solution, pumps, piping, growing media, lighting (LED grow lights for indoor), environmental controls like fans, humidifiers, and CO2 controllers, and monitoring systems. Vertical farming within hydroponics allows 3 to 5 layers of growing trays on the same floor footprint, multiplying effective growing area by 300–500%." data-mr="एक मूलभूत घरगुती हायड्रोपोनिक सेटअपसाठी फक्त 100 चौ.फू. आवश्यक आहे आणि अतिरिक्त खोली, बाल्कनी, टेरेस किंवा हरितगृहात स्थापित केले जाऊ शकते. व्यावसायिक कार्यांसाठी साधारणत: 1,000 ते 5,000 चौ.फू. योग्य हवामान नियंत्रणासह आवश्यक आहे.">A basic home hydroponic setup requires just 100 sq ft on a balcony or terrace. Commercial operations typically require 1,000–5,000 sq ft with climate control. Vertical farming allows 3–5 layers of growing trays, multiplying effective growing area by 300–500%. Infrastructure includes growing racks, nutrient reservoirs, pumps, piping, growing media, LED grow lights for indoor setups, fans, humidifiers, and monitoring systems.</p>
+
+        <h3 data-en="Equipment List & Costs" data-mr="उपकरणे यादी आणि खर्च">Equipment List & Costs</h3>
+        <table class="equipment-table">
+          <thead><tr><th data-en="Equipment" data-mr="उपकरण">Equipment</th><th data-en="Specification" data-mr="वैशिष्ट्य">Specification</th><th data-en="Cost (INR)" data-mr="खर्च (₹)">Cost (INR)</th></tr></thead>
+          <tbody>
+            <tr><td data-en="PVC NFT Channels" data-mr="PVC NFT चॅनेल">PVC NFT Channels</td><td>4-inch dia, 10 ft length</td><td>₹200–₹400 each</td></tr>
+            <tr><td>LED Grow Lights</td><td>300W full spectrum</td><td>₹3,000–₹12,000</td></tr>
+            <tr><td data-en="Submersible Pump" data-mr="सबमर्सिबल पंप">Submersible Pump</td><td>500–1000 LPH</td><td>₹800–₹2,500</td></tr>
+            <tr><td data-en="Air Pump & Stones" data-mr="एअर पंप">Air Pump & Stones</td><td>For DWC/Kratky</td><td>₹400–₹1,500</td></tr>
+            <tr><td data-en="Nutrient Solution Kit" data-mr="पोषण द्रावण किट">Nutrient Solution Kit</td><td>A+B solution, 1L each</td><td>₹500–₹1,200</td></tr>
+            <tr><td>pH & EC Meter</td><td>Digital, combo</td><td>₹1,500–₹4,000</td></tr>
+            <tr><td>Coco Peat / Perlite</td><td>Per bag (5 kg)</td><td>₹300–₹600</td></tr>
+            <tr><td data-en="Net Pots (pack of 50)" data-mr="नेट पॉट्स">Net Pots (pack of 50)</td><td>2-inch, 3-inch</td><td>₹150–₹400</td></tr>
+            <tr><td data-en="Reservoir Tank" data-mr="जलाशय टाकी">Reservoir Tank</td><td>100–500 L</td><td>₹800–₹3,000</td></tr>
+            <tr><td data-en="Timer & Controller" data-mr="टायमर आणि नियंत्रक">Timer & Controller</td><td>Digital timer</td><td>₹500–₹2,000</td></tr>
+          </tbody>
+        </table>
+
+        <h3 data-en="Crops & Expected Returns" data-mr="पिके आणि अपेक्षित उत्पन्न">Crops & Expected Returns</h3>
+        <p data-en="Hydroponic farming can grow a wide range of crops profitably. Leafy greens like lettuce, spinach, kale, and methi take just 21–35 days and fetch ₹60–₹120/kg. Herbs like basil, mint, and coriander take 25–40 days and sell at ₹100–₹300/kg. Tomatoes take 60–90 days and yield 15–25 kg per plant per season. Strawberries in NFT systems are highly profitable in hill regions. Microgreens (sunflower, radish, peas) take only 7–14 days and sell for ₹300–₹800/kg. A 500 sq ft commercial setup can generate ₹60,000–₹1,20,000/month from leafy greens alone when supplying restaurants and premium stores. The initial investment of ₹2–₹5 lakhs typically sees breakeven in 12–18 months with consistent operation and good market linkages." data-mr="हायड्रोपोनिक शेतीमध्ये विविध प्रकारची पिके नफ्यात घेता येतात. लेट्यूस, पालक, काळे यांसारख्या पालेभाज्या फक्त 21–35 दिवसांत तयार होतात आणि ₹60–₹120/किलोला मिळतात. तुळशी, पुदिना, कोथिंबीर यांसारख्या औषधी वनस्पती 25–40 दिवसांत तयार होतात आणि ₹100–₹300/किलोला विकल्या जातात.">Leafy greens like lettuce and spinach take 21–35 days and fetch ₹60–₹120/kg. Herbs like basil and mint sell at ₹100–₹300/kg. Microgreens (7–14 days) sell for ₹300–₹800/kg. A 500 sq ft commercial setup can generate ₹60,000–₹1,20,000/month from leafy greens alone. Investment of ₹2–₹5 lakhs typically sees breakeven in 12–18 months.</p>
+      </div>
+    </div>
+
+    <!-- TECHNIQUE 2: VERTICAL FARMING -->
+    <div class="technique-card reveal">
+      <div class="technique-header" onclick="toggleAccordion(this)">
+        <div class="technique-icon">🏗️</div>
+        <div class="technique-header-text">
+          <div class="technique-title" data-en="Vertical Farming" data-mr="उभी शेती (व्हर्टिकल फार्मिंग)">Vertical Farming</div>
+          <div class="technique-tagline" data-en="Stack crops skyward — maximum yield, minimum footprint" data-mr="पिके उंच वाढवा — जास्तीत जास्त उत्पन्न, किमान जागा">Stack crops skyward — maximum yield, minimum footprint</div>
+        </div>
+        <div class="technique-toggle">▼</div>
+      </div>
+      <div class="technique-meta">
+        <div class="meta-badge"><span class="icon">📐</span><strong>Space:</strong><span>500–10,000 sq ft</span></div>
+        <div class="meta-badge"><span class="icon">💰</span><strong>Setup Cost:</strong><span>₹2,00,000–₹50,00,000</span></div>
+        <div class="meta-badge"><span class="icon">📈</span><strong>Yield Increase:</strong><span>300–500%</span></div>
+        <div class="meta-badge"><span class="icon">🌡️</span><strong>Climate:</strong><span data-en="Fully Controlled" data-mr="पूर्णतः नियंत्रित">Fully Controlled</span></div>
+      </div>
+      <div class="technique-body">
+        <h3 data-en="Overview of Vertical Farming" data-mr="उभ्या शेतीचे विहंगावलोकन">Overview of Vertical Farming</h3>
+        <p data-en="Vertical farming represents the cutting edge of agricultural innovation — a method of growing crops in stacked layers within controlled environments, typically in buildings, shipping containers, or purpose-built structures. Unlike conventional farming, vertical farms operate independently of weather, soil quality, and seasons. By stacking grow trays vertically under LED grow lights with precise nutrient delivery (usually hydroponic or aeroponic), farmers can achieve 300–500% more output per square foot of land compared to traditional outdoor cultivation." data-mr="उभी शेती कृषी नवोपक्रमाची अत्याधुनिक पद्धत आहे — नियंत्रित वातावरणात, साधारणत: इमारती, शिपिंग कंटेनर किंवा विशेष उद्देशासाठी बांधलेल्या संरचनांमध्ये थरांमध्ये पिके उगवण्याची पद्धत.">Vertical farming stacks growing layers in controlled environments — buildings, containers, or purpose-built structures. Operating independently of weather and seasons, vertical farms under LED lights with hydroponic or aeroponic delivery achieve 300–500% more output per sq ft than traditional farming. India's booming real estate pressure and urban food demand make vertical farming an increasingly attractive solution.</p>
+
+        <p data-en="India's rapid urbanization, shrinking agricultural land, and increasing food security concerns make vertical farming a critical technology. Cities like Mumbai, Pune, Bengaluru, Hyderabad, and Delhi are seeing the rise of vertical farms that supply fresh, pesticide-free produce to urban consumers. The technology is particularly suited to producing high-value crops like lettuce, microgreens, herbs, baby spinach, and specialty vegetables that command premium prices in urban markets." data-mr="भारताचे वेगवान शहरीकरण, घटत्या कृषी जमिनी आणि वाढती अन्न सुरक्षा चिंता उभ्या शेतीला एक महत्त्वाचे तंत्रज्ञान बनवतात. मुंबई, पुणे, बेंगळुरू, हैदराबाद आणि दिल्ली यांसारख्या शहरांमध्ये उभी फार्म्स उगवत आहेत जी शहरी ग्राहकांना ताजे, कीटकनाशकमुक्त उत्पादन पुरवतात.">India's rapid urbanization and shrinking farmland make vertical farming critical. Cities like Mumbai, Pune, Bengaluru, and Delhi are seeing vertical farms supplying fresh, pesticide-free produce. The technology suits high-value crops like lettuce, microgreens, herbs, and specialty vegetables commanding premium prices.</p>
+
+        <h3 data-en="Infrastructure & Equipment Requirements" data-mr="पायाभूत सुविधा आणि उपकरणे आवश्यकता">Infrastructure & Equipment Requirements</h3>
+        <p data-en="A commercial vertical farm requires: a structurally sound building with ceiling height of at least 10–15 feet, industrial-grade LED grow lights (full-spectrum, 300–600W per layer), HVAC systems for temperature and humidity control, CO2 injection systems to accelerate plant growth, hydroponic or aeroponic delivery infrastructure, automated dosing systems for nutrients, environmental monitoring sensors (temperature, humidity, CO2, VPD), germination chambers, seedling stations, and harvest/packaging areas. Automation with IoT controls dramatically reduces labour costs and ensures consistent growing conditions 24/7." data-mr="व्यावसायिक उभ्या फार्मसाठी आवश्यक आहे: किमान 10–15 फूट छताची उंची असलेली संरचनात्मकदृष्ट्या मजबूत इमारत, औद्योगिक दर्जाचे LED वाढणारे दिवे, तापमान आणि आर्द्रता नियंत्रणासाठी HVAC प्रणाली, वनस्पती वाढ वेगवान करण्यासाठी CO2 इंजेक्शन प्रणाली.">A commercial vertical farm requires: a building with 10–15 ft ceiling height, industrial LED grow lights (full-spectrum 300–600W per layer), HVAC for temperature/humidity control, CO2 injection systems, hydroponic delivery infrastructure, automated nutrient dosing, IoT environmental sensors, germination chambers, and harvest/packaging areas.</p>
+
+        <table class="equipment-table">
+          <thead><tr><th>Equipment</th><th>Specification</th><th>Cost (INR)</th></tr></thead>
+          <tbody>
+            <tr><td>Industrial LED Grow Lights</td><td>600W full spectrum, per unit</td><td>₹8,000–₹25,000</td></tr>
+            <tr><td>Metal Growing Racks</td><td>5-tier, 4x2 ft</td><td>₹5,000–₹15,000</td></tr>
+            <tr><td>HVAC System</td><td>5–10 ton capacity</td><td>₹80,000–₹3,00,000</td></tr>
+            <tr><td>CO2 Generator/Tank</td><td>Commercial grade</td><td>₹20,000–₹80,000</td></tr>
+            <tr><td>Nutrient Dosing System</td><td>Automated, 3-part</td><td>₹25,000–₹1,00,000</td></tr>
+            <tr><td>Environmental Sensors</td><td>IoT-enabled, per zone</td><td>₹3,000–₹12,000</td></tr>
+            <tr><td>Germination Chambers</td><td>2x4 ft, insulated</td><td>₹5,000–₹20,000</td></tr>
+            <tr><td>Reverse Osmosis System</td><td>500–1000 GPD</td><td>₹15,000–₹50,000</td></tr>
+          </tbody>
+        </table>
+
+        <h3 data-en="Financial Overview" data-mr="आर्थिक आढावा">Financial Overview</h3>
+        <div class="info-grid">
+          <div class="info-box"><div class="label">Small Setup (500 sq ft)</div><div class="value">₹2–₹5 Lakhs</div></div>
+          <div class="info-box"><div class="label">Medium Setup (2000 sq ft)</div><div class="value">₹15–₹30 Lakhs</div></div>
+          <div class="info-box"><div class="label">Large Commercial (10,000 sq ft)</div><div class="value">₹1–₹5 Crores</div></div>
+          <div class="info-box"><div class="label">Monthly Revenue Potential</div><div class="value">₹50K–₹20 Lakhs</div></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TECHNIQUE 3: DRIP IRRIGATION -->
+    <div class="technique-card reveal">
+      <div class="technique-header" onclick="toggleAccordion(this)">
+        <div class="technique-icon">🚿</div>
+        <div class="technique-header-text">
+          <div class="technique-title" data-en="Drip Irrigation Farming" data-mr="ठिबक सिंचन शेती">Drip Irrigation Farming</div>
+          <div class="technique-tagline" data-en="Precision water delivery directly to plant roots — save 60% water" data-mr="थेट वनस्पतींच्या मुळांपर्यंत अचूक पाणी वितरण — ६०% पाणी बचत">Precision water delivery directly to plant roots — save 60% water</div>
+        </div>
+        <div class="technique-toggle">▼</div>
+      </div>
+      <div class="technique-meta">
+        <div class="meta-badge"><span class="icon">📐</span><strong>Space:</strong><span data-en="Any size, 0.5 to 500 acres" data-mr="0.5 ते 500 एकर">0.5 to 500 acres</span></div>
+        <div class="meta-badge"><span class="icon">💰</span><strong>Setup Cost:</strong><span>₹30,000–₹1,20,000/acre</span></div>
+        <div class="meta-badge"><span class="icon">💧</span><strong data-en="Water Efficiency:" data-mr="पाणी कार्यक्षमता:">Water Efficiency:</strong><span>90%+</span></div>
+        <div class="meta-badge"><span class="icon">📈</span><strong>Yield Boost:</strong><span>20–50%</span></div>
+      </div>
+      <div class="technique-body">
+        <h3 data-en="Introduction to Drip Irrigation" data-mr="ठिबक सिंचनाची ओळख">Introduction to Drip Irrigation</h3>
+        <p data-en="Drip irrigation, also called trickle irrigation or micro-irrigation, is the most water-efficient irrigation technology available to Indian farmers today. Instead of flooding fields or spraying water into the air, drip systems deliver water slowly and precisely at or near the root zone of individual plants through a network of valves, pipes, tubing, and emitters. This targeted approach reduces water consumption by 40–70% compared to flood irrigation, reduces weed growth, prevents soil erosion, lowers disease incidence by keeping foliage dry, and allows fertigation (application of fertilizers through the drip system)." data-mr="ठिबक सिंचन, ज्याला ट्रिकल इरिगेशन किंवा मायक्रो-इरिगेशन असेही म्हटले जाते, हे आज भारतीय शेतकऱ्यांसाठी उपलब्ध सर्वात पाणी-कार्यक्षम सिंचन तंत्रज्ञान आहे. शेत भरणे किंवा हवेत पाणी फवारण्याऐवजी, ठिबक प्रणाली वाल्व, पाईप, ट्यूबिंग आणि एमिटरच्या नेटवर्कद्वारे वैयक्तिक वनस्पतींच्या मूळ क्षेत्राजवळ हळूवारपणे आणि अचूकपणे पाणी पोहोचवते.">Drip irrigation delivers water slowly and precisely at plant root zones through valves, pipes, tubing, and emitters. This targeted approach reduces water use by 40–70% compared to flood irrigation, reduces weeds, prevents erosion, keeps foliage dry to lower disease, and enables fertigation (fertilizer delivery through the drip system). It is India's most promoted irrigation technology backed by PM-KUSUM and PMKSY schemes.</p>
+
+        <p data-en="The Government of India through schemes like PMKSY (Pradhan Mantri Krishi Sinchayee Yojana) provides 45–55% subsidy on drip irrigation installation for small and marginal farmers. Maharashtra's MGNREGS and Nanaji Deshmukh Krishi Sanjivani project have installed drip systems across thousands of drought-prone villages. Crops that benefit most include sugarcane, cotton, grapes, banana, pomegranate, tomato, onion, capsicum, and all horticultural crops. In sugarcane alone, switching from flood to drip irrigation saves 30–40% water and increases yield by 15–25%." data-mr="PMKSY (प्रधानमंत्री कृषी सिंचयी योजना) अंतर्गत भारत सरकार लहान आणि सीमांत शेतकऱ्यांसाठी ठिबक सिंचन स्थापनेवर 45–55% अनुदान देते.">PMKSY provides 45–55% subsidy on drip installation. Crops benefiting most include sugarcane, cotton, grapes, banana, pomegranate, tomato, and onion. In sugarcane, switching from flood to drip saves 30–40% water and increases yield 15–25%.</p>
+
+        <table class="equipment-table">
+          <thead><tr><th>Equipment</th><th>Specification</th><th>Cost/Acre (INR)</th></tr></thead>
+          <tbody>
+            <tr><td>Main Pipeline (HDPE)</td><td>63mm dia, per 100m</td><td>₹3,000–₹6,000</td></tr>
+            <tr><td>Sub-main Pipeline</td><td>40–50mm dia</td><td>₹2,000–₹4,000</td></tr>
+            <tr><td>Lateral Drip Lines</td><td>16mm, inline emitters</td><td>₹8,000–₹15,000</td></tr>
+            <tr><td>Filter Unit (Sand + Screen)</td><td>2-inch, 40 mesh</td><td>₹3,500–₹8,000</td></tr>
+            <tr><td>Fertigation Unit</td><td>Venturi injector</td><td>₹1,500–₹5,000</td></tr>
+            <tr><td>Pressure Gauge & Valves</td><td>Brass, complete set</td><td>₹2,000–₹5,000</td></tr>
+            <tr><td>Emitters/Drippers</td><td>2–4 LPH, per 100 pcs</td><td>₹300–₹800</td></tr>
+            <tr><td>Automation Controller</td><td>Timer/sensor based</td><td>₹5,000–₹25,000</td></tr>
+          </tbody>
+        </table>
+
+        <h3 data-en="Installation & Maintenance" data-mr="स्थापना आणि देखभाल">Installation & Maintenance</h3>
+        <p data-en="A professional drip system installation for 1 acre typically takes 2–3 days with a trained team. The system design must account for field topography, crop spacing, water source pressure, and soil type. Annual maintenance includes flushing lateral lines monthly, replacing clogged emitters seasonally, cleaning filters weekly during the irrigation season, and inspecting main lines for leaks or rodent damage. The lifespan of a quality drip system from brands like Jain Irrigation, Netafim, or Rivulis is 8–12 years with proper care. Fertigation through drip saves 25–30% on fertilizer costs as nutrients are delivered directly to roots with near-100% uptake efficiency." data-mr="1 एकरसाठी व्यावसायिक ठिबक प्रणाली स्थापना साधारणत: प्रशिक्षित संघासह 2–3 दिवस घेते. वार्षिक देखभालीमध्ये मासिक बाजूच्या रेषा फ्लश करणे, हंगामी अडकलेले एमिटर बदलणे आणि साप्ताहिक फिल्टर साफ करणे समाविष्ट आहे.">Professional 1-acre drip installation takes 2–3 days. Maintenance includes monthly flushing, seasonal emitter replacement, and weekly filter cleaning. Quality systems from Jain Irrigation, Netafim, or Rivulis last 8–12 years. Fertigation through drip saves 25–30% on fertilizer as nutrients reach roots with near-100% uptake efficiency.</p>
+      </div>
+    </div>
+
+    <!-- TECHNIQUE 4: ORGANIC FARMING -->
+    <div class="technique-card reveal">
+      <div class="technique-header" onclick="toggleAccordion(this)">
+        <div class="technique-icon">🌱</div>
+        <div class="technique-header-text">
+          <div class="technique-title" data-en="Organic Farming" data-mr="सेंद्रिय शेती">Organic Farming</div>
+          <div class="technique-tagline" data-en="Nature-first agriculture — premium markets, healthier soil" data-mr="निसर्ग-प्रथम शेती — प्रीमियम बाजार, निरोगी माती">Nature-first agriculture — premium markets, healthier soil</div>
+        </div>
+        <div class="technique-toggle">▼</div>
+      </div>
+      <div class="technique-meta">
+        <div class="meta-badge"><span class="icon">📐</span><strong>Space:</strong><span data-en="0.5 acres and above" data-mr="0.5 एकर आणि अधिक">0.5 acres+</span></div>
+        <div class="meta-badge"><span class="icon">💰</span><strong>Input Cost:</strong><span data-en="30-40% lower than chemical" data-mr="रासायनिकपेक्षा ३०-४०% कमी">30-40% lower</span></div>
+        <div class="meta-badge"><span class="icon">📈</span><strong>Price Premium:</strong><span>20–100%</span></div>
+        <div class="meta-badge"><span class="icon">🏆</span><strong>Certification:</strong><span>PGS / NOP / EU</span></div>
+      </div>
+      <div class="technique-body">
+        <h3 data-en="Understanding Organic Farming" data-mr="सेंद्रिय शेती समजून घेणे">Understanding Organic Farming</h3>
+        <p data-en="Organic farming is an agricultural system that relies on ecological processes, biodiversity, and cycles adapted to local conditions, rather than the use of inputs with adverse effects. It combines tradition, innovation, and science to benefit the shared environment and promote fair relationships and a good quality of life for all involved. In India, organic farming has grown from a niche practice to a ₹1,000+ crore industry, with India being one of the world's largest producers of certified organic products." data-mr="सेंद्रिय शेती ही एक कृषी प्रणाली आहे जी प्रतिकूल परिणामांसह इनपुटच्या वापराऐवजी, स्थानिक परिस्थितीशी जुळवून घेतलेल्या पर्यावरणीय प्रक्रिया, जैवविविधता आणि चक्रांवर अवलंबून असते. भारतात, सेंद्रिय शेती एक विशेष प्रथेतून ₹1,000+ कोटींच्या उद्योगात वाढली आहे.">Organic farming relies on ecological processes, biodiversity, and natural cycles rather than synthetic inputs. India has grown from niche organic practice to a ₹1,000+ crore industry, being one of the world's largest certified organic producers. Sikkim became the world's first 100% organic state. The Participatory Guarantee System (PGS) allows small farmers to get organic certification affordably.</p>
+
+        <p data-en="India's National Programme for Organic Production (NPOP) and Participatory Guarantee System (PGS-India) are the two main certification frameworks. PGS is particularly important for small and marginal farmers as it's decentralized, low-cost, and community-based. Under PKVY (Paramparagat Krishi Vikas Yojana), farmers receive ₹50,000 per hectare over 3 years for organic conversion support, cluster formation, certification, and market linkage. Organic produce commands 20–100% price premium in domestic markets and up to 200–300% premium in export markets." data-mr="भारताचे राष्ट्रीय सेंद्रिय उत्पादन कार्यक्रम (NPOP) आणि सहभागी हमी प्रणाली (PGS-India) दोन मुख्य प्रमाणन फ्रेमवर्क आहेत. PKVY अंतर्गत, शेतकऱ्यांना सेंद्रिय रूपांतरण सहाय्यासाठी 3 वर्षांत प्रति हेक्टर ₹50,000 मिळतात.">PKVY gives farmers ₹50,000/hectare over 3 years for organic conversion. Organic produce commands 20–100% price premium domestically and up to 200–300% in export markets.</p>
+
+        <h3 data-en="Key Organic Inputs & Costs" data-mr="प्रमुख सेंद्रिय इनपुट आणि खर्च">Key Organic Inputs & Costs</h3>
+        <table class="equipment-table">
+          <thead><tr><th>Input</th><th>Use</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Vermicompost</td><td>Soil amendment, 2–4 ton/acre</td><td>₹4,000–₹8,000/ton</td></tr>
+            <tr><td>FYM (Farm Yard Manure)</td><td>Base fertilizer, 8–10 ton/acre</td><td>₹500–₹1,500/ton</td></tr>
+            <tr><td>Jeevamrit / Panchagavya</td><td>Liquid bio-stimulant</td><td>₹50–₹200/litre</td></tr>
+            <tr><td>Neem Cake</td><td>Soil insecticide, 100 kg/acre</td><td>₹15–₹25/kg</td></tr>
+            <tr><td>Biofertilizers (Rhizobium, PSB)</td><td>Nitrogen fixation</td><td>₹50–₹150/packet</td></tr>
+            <tr><td>Neem Oil Spray</td><td>Pest & disease control</td><td>₹250–₹500/litre</td></tr>
+            <tr><td>Cow Urine</td><td>Natural pesticide base</td><td>₹5–₹20/litre</td></tr>
+            <tr><td>Organic Certification (PGS)</td><td>3-year group certification</td><td>₹500–₹2,000/farmer</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- TECHNIQUE 5: POLYHOUSE/GREENHOUSE -->
+    <div class="technique-card reveal">
+      <div class="technique-header" onclick="toggleAccordion(this)">
+        <div class="technique-icon">🏡</div>
+        <div class="technique-header-text">
+          <div class="technique-title" data-en="Polyhouse / Greenhouse Farming" data-mr="पॉलीहाऊस / हरितगृह शेती">Polyhouse / Greenhouse Farming</div>
+          <div class="technique-tagline" data-en="Climate-controlled environment for year-round premium crop production" data-mr="वर्षभर प्रीमियम पीक उत्पादनासाठी हवामान-नियंत्रित वातावरण">Climate-controlled environment for year-round premium crop production</div>
+        </div>
+        <div class="technique-toggle">▼</div>
+      </div>
+      <div class="technique-meta">
+        <div class="meta-badge"><span class="icon">📐</span><strong>Space:</strong><span>500–10,000 sq m</span></div>
+        <div class="meta-badge"><span class="icon">💰</span><strong>Setup Cost:</strong><span>₹7–₹35 lakhs/1000 sq m</span></div>
+        <div class="meta-badge"><span class="icon">📈</span><strong>Yield:</strong><span data-en="3–5x field crops" data-mr="मैदानी पिकांपेक्षा ३–५ पट">3–5x field crops</span></div>
+        <div class="meta-badge"><span class="icon">🌡️</span><strong>Subsidy:</strong><span>50–65%</span></div>
+      </div>
+      <div class="technique-body">
+        <h3 data-en="What is Polyhouse Farming?" data-mr="पॉलीहाऊस शेती म्हणजे काय?">What is Polyhouse Farming?</h3>
+        <p data-en="A polyhouse (or greenhouse) is a structure covered with transparent or translucent polyethylene film or glass that creates a controlled growing environment. The covering traps solar radiation and creates a warm, humid microclimate that extends the growing season, protects crops from adverse weather, pests, and disease, and enables production of off-season crops that command significantly higher market prices. In India, the National Horticulture Board (NHB) and National Horticulture Mission (NHM) provide 50–65% capital subsidy for polyhouse construction." data-mr="पॉलीहाऊस (किंवा हरितगृह) ही पारदर्शक किंवा अर्धपारदर्शक पॉलिथिलीन फिल्म किंवा काचेने झाकलेली संरचना आहे जी नियंत्रित वाढणारे वातावरण तयार करते. आच्छादन सौर विकिरण अडवते आणि उबदार, आर्द्र मायक्रोक्लायमेट तयार करते.">A polyhouse uses transparent polyethylene film or glass to create a controlled growing environment, trapping solar radiation for a warm microclimate. This extends the growing season, protects from adverse weather and pests, and enables off-season premium crop production. NHB and NHM provide 50–65% capital subsidy for polyhouse construction. Farmers in Maharashtra, Karnataka, and AP have transformed incomes by growing capsicum, tomato, cucumber, and cut flowers in polyhouses.</p>
+
+        <table class="equipment-table">
+          <thead><tr><th>Component</th><th>Specification</th><th>Cost (per 1000 sq m)</th></tr></thead>
+          <tbody>
+            <tr><td>GI Structure / Frame</td><td>Galvanized Iron, tubular</td><td>₹3,00,000–₹6,00,000</td></tr>
+            <tr><td>UV Polyfilm</td><td>200 micron, 5-year life</td><td>₹80,000–₹1,50,000</td></tr>
+            <tr><td>Shade Net (30–50%)</td><td>HDPE, green/black</td><td>₹25,000–₹60,000</td></tr>
+            <tr><td>Foggers/Cooling Pads</td><td>Evaporative cooling</td><td>₹50,000–₹1,50,000</td></tr>
+            <tr><td>Drip Irrigation Inside</td><td>Complete system</td><td>₹60,000–₹1,20,000</td></tr>
+            <tr><td>Ventilation (roof+side)</td><td>Manual or motorized</td><td>₹30,000–₹80,000</td></tr>
+            <tr><td>Insect Net (50 mesh)</td><td>Side curtains</td><td>₹20,000–₹50,000</td></tr>
+            <tr><td>Trellising System</td><td>Wire + clip system</td><td>₹15,000–₹40,000</td></tr>
+          </tbody>
+        </table>
+
+        <h3 data-en="Crops & Returns from Polyhouse" data-mr="पॉलीहाऊसमधून पिके आणि उत्पन्न">Crops & Returns from Polyhouse</h3>
+        <p data-en="High-value crops in polyhouses include: Colored Capsicum (red, yellow, orange) — yield 10–12 kg/plant/season, price ₹60–₹150/kg; Tomato (indeterminate varieties) — yield 15–20 kg/plant, price ₹20–₹80/kg; Cucumber (European varieties) — yield 15–20 kg/plant, continuous harvest; Cut Flowers (roses, gerbera, carnation) — extremely high value, roses fetch ₹3–₹15/stem; Cherry Tomato — premium urban market, ₹100–₹200/kg; Strawberry — ₹150–₹400/kg in off-season. A 1,000 sq m polyhouse growing colored capsicum can generate ₹8–₹15 lakhs revenue per crop cycle. With two cycles per year, annual gross revenue can reach ₹12–₹25 lakhs from just a quarter-acre structure." data-mr="पॉलीहाऊसमधील उच्च-मूल्याची पिके: रंगीत सिमला मिरची — उत्पन्न 10–12 किलो/वनस्पती/हंगाम, किंमत ₹60–₹150/किलो; टोमॅटो (अनिश्चित जाती) — उत्पन्न 15–20 किलो/वनस्पती; काकडी — उत्पन्न 15–20 किलो/वनस्पती; कटफ्लॉवर (गुलाब, जर्बेरा, कार्नेशन).">A 1,000 sq m polyhouse with colored capsicum can generate ₹8–₹15 lakhs revenue per crop cycle. With two cycles/year, annual gross revenue can reach ₹12–₹25 lakhs from just a quarter-acre structure. Gerbera and rose farms in polyhouses typically earn ₹20–₹50 lakhs/acre/year.</p>
+      </div>
+    </div>
+
+    <!-- TECHNIQUE 6: AQUAPONICS -->
+    <div class="technique-card reveal">
+      <div class="technique-header" onclick="toggleAccordion(this)">
+        <div class="technique-icon">🐟</div>
+        <div class="technique-header-text">
+          <div class="technique-title" data-en="Aquaponics Farming" data-mr="अ‍ॅक्वापोनिक्स शेती">Aquaponics Farming</div>
+          <div class="technique-tagline" data-en="Fish + Plants in symbiotic harmony — dual income from single water source" data-mr="मासे + वनस्पती एकाच पाण्यापासून दुहेरी उत्पन्न">Fish + Plants in symbiotic harmony — dual income from single water</div>
+        </div>
+        <div class="technique-toggle">▼</div>
+      </div>
+      <div class="technique-meta">
+        <div class="meta-badge"><span class="icon">📐</span><strong>Space:</strong><span>200–5000 sq ft</span></div>
+        <div class="meta-badge"><span class="icon">💰</span><strong>Setup Cost:</strong><span>₹1,50,000–₹20,00,000</span></div>
+        <div class="meta-badge"><span class="icon">💧</span><strong>Water Save:</strong><span>90%+</span></div>
+        <div class="meta-badge"><span class="icon">🎣</span><strong>Dual Income:</strong><span data-en="Fish + Vegetables" data-mr="मासे + भाज्या">Fish + Vegetables</span></div>
+      </div>
+      <div class="technique-body">
+        <h3 data-en="Aquaponics — Where Fish Feed Plants" data-mr="अ‍ॅक्वापोनिक्स — मासे वनस्पतींना खाऊ घालतात">Aquaponics — Where Fish Feed Plants</h3>
+        <p data-en="Aquaponics is a revolutionary food production system that combines conventional aquaculture (raising fish) with hydroponics (growing plants in water) in a symbiotic environment. In this integrated system, fish produce nutrient-rich waste that bacteria convert into plant-available nitrogen compounds. Plants absorb these nutrients, purifying the water which then recirculates back to the fish tanks. This closed-loop system uses up to 90% less water than conventional farming, produces zero chemical waste, and simultaneously yields both protein-rich fish and fresh vegetables." data-mr="अ‍ॅक्वापोनिक्स ही एक क्रांतिकारक अन्न उत्पादन प्रणाली आहे जी पारंपरिक जलसंवर्धन (मासे वाढवणे) आणि हायड्रोपोनिक्स (पाण्यात वनस्पती वाढवणे) यांना सहजीवी वातावरणात एकत्र करते. या एकात्मिक प्रणालीमध्ये, मासे पोषक-समृद्ध कचरा तयार करतात जो जीवाणू वनस्पती-उपलब्ध नायट्रोजन संयुगांमध्ये रूपांतरित करतात.">Aquaponics combines fish farming and hydroponics in a symbiotic closed loop. Fish waste is converted by bacteria into plant nutrients; plants purify the water which recirculates to fish tanks. This uses 90% less water than conventional farming, produces zero chemical waste, and yields both protein-rich fish and fresh vegetables simultaneously — ideal for India's protein-deficient rural populations and urban premium markets.</p>
+
+        <table class="equipment-table">
+          <thead><tr><th>Component</th><th>Details</th><th>Cost</th></tr></thead>
+          <tbody>
+            <tr><td>Fish Tanks (FRP/HDPE)</td><td>1,000–5,000 L each</td><td>₹8,000–₹40,000 each</td></tr>
+            <tr><td>Grow Beds (media-based)</td><td>1x2 m, 30 cm deep</td><td>₹2,000–₹6,000 each</td></tr>
+            <tr><td>Bio-filter System</td><td>Moving bed bioreactor</td><td>₹10,000–₹50,000</td></tr>
+            <tr><td>Water Pump</td><td>1,000–3,000 LPH</td><td>₹2,000–₹8,000</td></tr>
+            <tr><td>Aeration System</td><td>Blower + diffusers</td><td>₹3,000–₹12,000</td></tr>
+            <tr><td>pH/Ammonia Test Kits</td><td>Digital or liquid</td><td>₹500–₹3,000</td></tr>
+            <tr><td>Fish Fingerlings (Tilapia)</td><td>Per 100 fingerlings</td><td>₹200–₹500</td></tr>
+            <tr><td>Fish Feed (floating)</td><td>Per kg, 28–32% protein</td><td>₹40–₹80/kg</td></tr>
+          </tbody>
+        </table>
+
+        <h3 data-en="Financial Potential" data-mr="आर्थिक क्षमता">Financial Potential</h3>
+        <p data-en="A medium aquaponics system (500 sq ft) can house 500–1,000 tilapia fish and 50–100 grow beds of vegetables. Tilapia reach marketable weight (500g–1kg) in 6–8 months. At ₹150–₹200/kg live weight, 500 fish yield ₹37,500–₹75,000 per harvest. Simultaneously, lettuce, spinach, and herbs harvested continuously can add ₹15,000–₹30,000/month. Combined annual income from a 500 sq ft system can reach ₹3–₹6 lakhs. Larger systems of 2,000–5,000 sq ft operated commercially can generate ₹15–₹40 lakhs annually." data-mr="एक मध्यम अ‍ॅक्वापोनिक्स प्रणाली (500 चौ.फू.) 500–1,000 तिलापिया मासे आणि 50–100 ग्रो बेड भाज्या ठेवू शकते. तिलापिया 6–8 महिन्यांत बाजारपेठ वजनापर्यंत पोहोचते (500g–1kg). ₹150–₹200/kg जिवंत वजनात, 500 मासे ₹37,500–₹75,000 प्रति कापणी देतात.">A 500 sq ft system with 500–1,000 tilapia and 50–100 grow beds can generate ₹3–₹6 lakhs annually. Larger 2,000–5,000 sq ft commercial systems generate ₹15–₹40 lakhs annually.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- SCHEMES SECTION -->
+<section id="schemes">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow" data-en="Government Support" data-mr="सरकारी सहाय्य">Government Support</div>
+      <h2 class="section-title" data-en="Indian Farming Schemes" data-mr="भारतीय शेती योजना">Indian Farming Schemes</h2>
+      <p class="section-subtitle" data-en="Comprehensive details of Central and State government schemes available to Indian farmers — benefits, eligibility, and application procedures." data-mr="भारतीय शेतकऱ्यांसाठी उपलब्ध केंद्र आणि राज्य सरकार योजनांचे सर्वसमावेशक तपशील — फायदे, पात्रता आणि अर्ज प्रक्रिया.">Comprehensive details of Central and State government schemes — benefits, eligibility, and application procedures.</p>
+    </div>
+
+    <!-- PM-KISAN -->
+    <div class="scheme-card reveal">
+      <div class="scheme-header" onclick="toggleScheme(this)">
+        <span class="scheme-badge badge-central">Central</span>
+        <div class="scheme-title" data-en="PM-KISAN — Pradhan Mantri Kisan Samman Nidhi" data-mr="PM-KISAN — प्रधानमंत्री किसान सन्मान निधी">PM-KISAN — Pradhan Mantri Kisan Samman Nidhi</div>
+        <span class="scheme-toggle">▼</span>
+      </div>
+      <div class="scheme-body">
+        <p data-en="Launched on December 1, 2018, PM-KISAN is India's flagship direct benefit transfer scheme for farmers. Under this scheme, all landholding farmer families receive ₹6,000 per year in three equal installments of ₹2,000 each, directly into their Aadhaar-linked bank accounts. As of 2024, over 11 crore farmers have benefited from this scheme with cumulative transfers exceeding ₹2.8 lakh crore. The scheme aims to supplement the financial needs of farmers for the procurement of various inputs related to agriculture and allied activities." data-mr="1 डिसेंबर 2018 रोजी सुरू केलेली PM-KISAN ही भारताची शेतकऱ्यांसाठी प्रमुख थेट लाभ हस्तांतरण योजना आहे. या योजनेअंतर्गत, सर्व जमीनधारक शेतकरी कुटुंबांना ₹2,000 च्या तीन समान हप्त्यांमध्ये प्रतिवर्ष ₹6,000 मिळतात.">Launched December 1, 2018, PM-KISAN provides ₹6,000/year in three installments of ₹2,000 directly to all landholding farmer families via Aadhaar-linked accounts. Over 11 crore farmers have benefited with cumulative transfers exceeding ₹2.8 lakh crore.</p>
+        <h3 data-en="Eligibility Criteria" data-mr="पात्रता निकष">Eligibility Criteria</h3>
+        <ul class="benefit-list">
+          <li data-en="All landholding farmer families across India" data-mr="भारतभर सर्व जमीनधारक शेतकरी कुटुंबे">All landholding farmer families across India</li>
+          <li data-en="Aadhaar card mandatory for registration" data-mr="नोंदणीसाठी आधार कार्ड अनिवार्य">Aadhaar card mandatory for registration</li>
+          <li data-en="Land records must be updated in State records" data-mr="राज्य नोंदींमध्ये जमीन नोंदी अद्यतनित असणे आवश्यक">Land records must be updated</li>
+          <li data-en="Active bank account linked to Aadhaar" data-mr="आधारशी जोडलेले सक्रिय बँक खाते">Active bank account linked to Aadhaar</li>
+        </ul>
+        <h3 data-en="How to Apply" data-mr="अर्ज कसा करावा">How to Apply</h3>
+        <p data-en="Farmers can register through the PM-KISAN portal (pmkisan.gov.in), Common Service Centres (CSCs), or through their local Patwari/Revenue Officer. Required documents include Aadhaar card, bank passbook/account details, and land ownership documents (7/12 extract in Maharashtra). After registration, the status can be tracked online. Installments are released every 4 months — April, August, and December. If a farmer doesn't receive an installment, they can check for e-KYC completion issues or Aadhaar-bank linking failures through the portal's helpline." data-mr="शेतकरी PM-KISAN पोर्टल (pmkisan.gov.in), कॉमन सर्व्हिस सेंटर (CSC) किंवा स्थानिक पटवारी/महसूल अधिकाऱ्यांद्वारे नोंदणी करू शकतात. आवश्यक कागदपत्रांमध्ये आधार कार्ड, बँक पासबुक/खाते तपशील आणि जमीन मालकी कागदपत्रे (महाराष्ट्रात 7/12 उतारा) समाविष्ट आहेत.">Register at pmkisan.gov.in, CSCs, or through local Patwari. Required: Aadhaar card, bank passbook, and 7/12 land extract (Maharashtra). Installments released every 4 months — April, August, December. Track status online and ensure e-KYC is completed for uninterrupted payments.</p>
+      </div>
+    </div>
+
+    <!-- PMKSY -->
+    <div class="scheme-card reveal">
+      <div class="scheme-header" onclick="toggleScheme(this)">
+        <span class="scheme-badge badge-central">Central</span>
+        <div class="scheme-title" data-en="PMKSY — Pradhan Mantri Krishi Sinchayee Yojana" data-mr="PMKSY — प्रधानमंत्री कृषी सिंचयी योजना">PMKSY — Pradhan Mantri Krishi Sinchayee Yojana</div>
+        <span class="scheme-toggle">▼</span>
+      </div>
+      <div class="scheme-body">
+        <p data-en="PMKSY, launched in 2015 with the motto 'Har Khet Ko Pani, Har Pani Ko Sadupayog' (water to every field, efficiency in every drop), is India's comprehensive water management scheme for agriculture. The scheme has three major components: Accelerated Irrigation Benefits Programme (AIBP) for completing incomplete major and medium irrigation projects; Har Khet Ko Pani for creating new water sources; and Per Drop More Crop for micro-irrigation (drip and sprinkler) expansion. Total outlay exceeds ₹93,000 crore over 5 years." data-mr="2015 मध्ये 'हर खेत को पानी, हर पानी को सदुपयोग' या घोषवाक्यासह सुरू केलेली PMKSY ही शेतीसाठी भारताची सर्वसमावेशक जलव्यवस्थापन योजना आहे. 5 वर्षांत एकूण खर्च ₹93,000 कोटींपेक्षा जास्त आहे.">PMKSY (2015), with motto 'Har Khet Ko Pani, Har Pani Ko Sadupayog', covers: AIBP for completing irrigation projects; Har Khet Ko Pani for new water sources; and Per Drop More Crop for micro-irrigation. Total outlay exceeds ₹93,000 crore. Subsidy for drip/sprinkler systems: 55% for small/marginal farmers, 45% for others.</p>
+        <h3>Key Benefits</h3>
+        <ul class="benefit-list">
+          <li>55% subsidy for small/marginal farmers on micro-irrigation</li>
+          <li>45% subsidy for other categories on drip/sprinkler</li>
+          <li data-en="Watershed development support for rainfed areas" data-mr="पावसावर अवलंबून क्षेत्रांसाठी वाटरशेड विकास सहाय्य">Watershed development for rainfed areas</li>
+          <li data-en="Underground pipeline support for water conveyance" data-mr="पाणी वाहतुकीसाठी भूमिगत पाइपलाइन सहाय्य">Underground pipeline support</li>
+          <li data-en="Farmers' training on water-use efficiency" data-mr="पाण्याच्या वापर कार्यक्षमतेवर शेतकऱ्यांचे प्रशिक्षण">Farmers' training on water-use efficiency</li>
+          <li data-en="Remote sensing and GIS for irrigation planning" data-mr="सिंचन नियोजनासाठी रिमोट सेन्सिंग आणि GIS">Remote sensing and GIS for irrigation planning</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PKVY -->
+    <div class="scheme-card reveal">
+      <div class="scheme-header" onclick="toggleScheme(this)">
+        <span class="scheme-badge badge-central">Central</span>
+        <div class="scheme-title" data-en="PKVY — Paramparagat Krishi Vikas Yojana (Organic Farming)" data-mr="PKVY — परंपरागत कृषी विकास योजना (सेंद्रिय शेती)">PKVY — Paramparagat Krishi Vikas Yojana</div>
+        <span class="scheme-toggle">▼</span>
+      </div>
+      <div class="scheme-body">
+        <p data-en="PKVY is India's premier organic farming promotion scheme, launched under the National Mission for Sustainable Agriculture (NMSA). It promotes traditional and organic farming practices that are environmentally sound, sustainable, and deliver safe food for consumers. Under PKVY, clusters of 50 farmers each are formed to adopt organic farming on a minimum of 50 acres (20 hectares) of contiguous land. Each cluster receives ₹50,000 per hectare over 3 years — totaling ₹15,000 per acre over the conversion period." data-mr="PKVY ही भारताची प्रमुख सेंद्रिय शेती प्रोत्साहन योजना आहे, जी शाश्वत कृषीसाठी राष्ट्रीय अभियानांतर्गत सुरू करण्यात आली आहे. PKVY अंतर्गत, 50 शेतकऱ्यांचे गट 50 एकर (20 हेक्टर) जमिनीवर सेंद्रिय शेती अवलंबण्यासाठी तयार केले जातात.">PKVY promotes organic farming clusters of 50 farmers on 50+ acres. Each cluster receives ₹50,000/hectare over 3 years. Funds cover conversion support (₹15,000/ha), certification (₹5,000/ha), capacity building (₹4,700/ha), and market linkage (₹8,800/ha). PGS-India certification is mandatory. Sikkim's 100% organic conversion under PKVY is a global success model.</p>
+        <h3>Financial Breakdown (per hectare over 3 years)</h3>
+        <ul class="benefit-list">
+          <li>Organic conversion support: ₹15,000/ha</li>
+          <li>Input production (compost, biopesticides): ₹12,200/ha</li>
+          <li>Capacity building & training: ₹4,700/ha</li>
+          <li>PGS certification costs: ₹5,000/ha</li>
+          <li>Market development & packaging: ₹8,800/ha</li>
+          <li>Cluster demonstration/exposure: ₹4,300/ha</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- KCC -->
+    <div class="scheme-card reveal">
+      <div class="scheme-header" onclick="toggleScheme(this)">
+        <span class="scheme-badge badge-central">Central</span>
+        <div class="scheme-title" data-en="Kisan Credit Card (KCC) Scheme" data-mr="किसान क्रेडिट कार्ड (KCC) योजना">Kisan Credit Card (KCC) Scheme</div>
+        <span class="scheme-toggle">▼</span>
+      </div>
+      <div class="scheme-body">
+        <p data-en="The Kisan Credit Card scheme, introduced in 1998 and revamped in 2020, provides farmers with affordable credit for agricultural and allied activities through a simplified, revolving credit system. KCC offers short-term credit needs for crop cultivation, post-harvest expenses, produce marketing loans, consumption requirements, maintenance of agricultural assets, and investment credit needs for agricultural and allied activities. The interest rate on KCC is just 4% per annum for timely repayment (with 2% government interest subvention and 3% prompt repayment incentive on a 9% base rate)." data-mr="1998 मध्ये सुरू केलेली आणि 2020 मध्ये नूतनीकरण केलेली किसान क्रेडिट कार्ड योजना शेतकऱ्यांना एका सरलीकृत, फिरत्या क्रेडिट प्रणालीद्वारे शेती आणि संलग्न क्रियाकलापांसाठी परवडणाऱ्या कर्जाची सुविधा देते.">KCC (1998, revamped 2020) provides farmers credit at just 4% p.a. for timely repayment (2% government subvention + 3% prompt repayment incentive on 9% base rate). Credit limits up to ₹3 lakhs without collateral; above that with security. Extended to fishermen and animal husbandry farmers from 2020. Over 7.5 crore active KCC holders in India.</p>
+        <h3>Key Features</h3>
+        <ul class="benefit-list">
+          <li data-en="Interest rate: 4% p.a. for timely repayment" data-mr="व्याज दर: वेळेवर परतफेडीसाठी 4% प्रतिवर्ष">Interest rate: 4% p.a. for timely repayment</li>
+          <li data-en="Credit limit up to ₹3 lakhs without collateral" data-mr="तारण नसलेल्या ₹3 लाखांपर्यंत क्रेडिट मर्यादा">Credit limit up to ₹3 lakhs without collateral</li>
+          <li data-en="Revolving credit — use, repay, use again" data-mr="फिरती क्रेडिट — वापरा, परत करा, पुन्हा वापरा">Revolving credit — use, repay, use again</li>
+          <li data-en="Personal accident insurance of ₹2 lakhs included" data-mr="₹2 लाखांचा वैयक्तिक अपघात विमा समाविष्ट">₹2 lakhs personal accident insurance</li>
+          <li data-en="Available at NABARD-linked banks, co-operatives, RRBs" data-mr="NABARD-संलग्न बँका, सहकारी संस्था, RRB येथे उपलब्ध">Available at NABARD-linked banks, co-ops, RRBs</li>
+          <li data-en="Extended to fisheries and animal husbandry" data-mr="मत्स्यपालन आणि पशुपालनापर्यंत वाढवले">Extended to fisheries and animal husbandry</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- PMFBY -->
+    <div class="scheme-card reveal">
+      <div class="scheme-header" onclick="toggleScheme(this)">
+        <span class="scheme-badge badge-central">Central</span>
+        <div class="scheme-title" data-en="PMFBY — Pradhan Mantri Fasal Bima Yojana" data-mr="PMFBY — प्रधानमंत्री फसल बीमा योजना">PMFBY — Pradhan Mantri Fasal Bima Yojana</div>
+        <span class="scheme-toggle">▼</span>
+      </div>
+      <div class="scheme-body">
+        <p data-en="PMFBY is India's comprehensive crop insurance scheme launched in 2016, replacing NAIS and MNAIS. It provides financial support to farmers suffering crop loss or damage due to unforeseen events such as natural calamities, pests, and diseases. Premium rates for farmers are highly subsidized: just 2% of sum insured for Kharif crops, 1.5% for Rabi crops, and 5% for annual commercial/horticultural crops. The balance premium is shared equally between state and central governments. Claims are settled through a combination of Crop Cutting Experiments (CCEs), remote sensing, and weather data." data-mr="2016 मध्ये सुरू केलेली PMFBY ही भारताची सर्वसमावेशक पीक विमा योजना आहे, जी NAIS आणि MNAIS ची जागा घेते. नैसर्गिक आपत्ती, कीड आणि रोगांमुळे पीक नुकसान किंवा नुकसान झालेल्या शेतकऱ्यांना आर्थिक सहाय्य देते.">PMFBY (2016) provides crop insurance with premium as low as 2% for Kharif, 1.5% for Rabi, and 5% for horticultural crops — government pays the balance. Claims settled through Crop Cutting Experiments, remote sensing, and weather data. Unique features include localized calamity coverage (hailstorm, landslide, flooding) and post-harvest loss coverage for 14 days after harvest against cyclones and unseasonal rains.</p>
+        <h3>Coverage Types</h3>
+        <ul class="benefit-list">
+          <li data-en="Standing crop loss from natural calamities" data-mr="नैसर्गिक आपत्तींमुळे उभ्या पिकाचे नुकसान">Standing crop loss from natural calamities</li>
+          <li data-en="Post-harvest losses within 14 days of harvest" data-mr="कापणीनंतर 14 दिवसांत नुकसान">Post-harvest losses within 14 days</li>
+          <li data-en="Localized calamities: hailstorm, landslide, inundation" data-mr="स्थानिक आपत्ती: गारपीट, भूस्खलन, पूर">Localized: hailstorm, landslide, inundation</li>
+          <li data-en="Prevented sowing if rainfall failure delays planting" data-mr="पावसाळ्यात विलंब झाल्यास पेरणी रोखणे">Prevented sowing due to rainfall failure</li>
+          <li data-en="Mid-season adversity compensation" data-mr="मध्य-हंगाम प्रतिकूलता भरपाई">Mid-season adversity compensation</li>
+          <li data-en="Technology-driven claim assessment" data-mr="तंत्रज्ञान-चालित दावा मूल्यांकन">Technology-driven claim assessment</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- MAHARASHTRA SCHEMES -->
+    <div class="scheme-card reveal">
+      <div class="scheme-header" onclick="toggleScheme(this)">
+        <span class="scheme-badge badge-state">Maharashtra</span>
+        <div class="scheme-title" data-en="Magel Tyala Shet Tale (Farmer's Pond Scheme)" data-mr="मागेल त्याला शेत तळे योजना">Magel Tyala Shet Tale — Farmer's Pond Scheme</div>
+        <span class="scheme-toggle">▼</span>
+      </div>
+      <div class="scheme-body">
+        <p data-en="Maharashtra's 'Magel Tyala Shet Tale' (Farm Pond for Those Who Want It) scheme provides financial assistance to farmers for constructing farm ponds (sheti tale) on their land to harvest rainwater. Each farmer receives ₹75,000–₹1,50,000 as subsidy for constructing a farm pond of standardized dimensions. These ponds store monsoon rainwater that can be used for rabi crop irrigation, emergency irrigation during dry spells, and as water sources for drip/sprinkler systems. The scheme has created thousands of water bodies across Maharashtra's drought-prone Marathwada, Vidarbha, and Nashik divisions." data-mr="महाराष्ट्राची 'मागेल त्याला शेत तळे' योजना शेतकऱ्यांना त्यांच्या जमिनीवर पाऊस पाणी साठवण्यासाठी शेत तळे (शेती तळे) बांधण्यासाठी आर्थिक सहाय्य देते. प्रत्येक शेतकऱ्याला मानक आकाराचे शेत तळे बांधण्यासाठी ₹75,000–₹1,50,000 अनुदान मिळते.">Maharashtra's Magel Tyala Shet Tale provides ₹75,000–₹1,50,000 subsidy for farm pond construction. Ponds store monsoon water for rabi irrigation and as source for drip systems. Thousands of ponds created across drought-prone Marathwada, Vidarbha, and Nashik. Apply through local Agriculture Department office with 7/12 extract, Aadhaar, and bank details.</p>
+        <h3>Benefits & Application</h3>
+        <ul class="benefit-list">
+          <li data-en="Subsidy: ₹75,000–₹1,50,000 per farm pond" data-mr="अनुदान: प्रति शेत तळे ₹75,000–₹1,50,000">Subsidy: ₹75,000–₹1,50,000 per farm pond</li>
+          <li data-en="Standard size: 30x30x3 m (2,700 kL capacity)" data-mr="मानक आकार: 30x30x3 मी. (2,700 kL क्षमता)">Standard size: 30x30x3 m (2,700 kL capacity)</li>
+          <li data-en="HDPE lining support for water conservation" data-mr="जल संवर्धनासाठी HDPE लाइनिंग सहाय्य">HDPE lining support for water conservation</li>
+          <li data-en="Priority to drought-prone & tribal areas" data-mr="दुष्काळग्रस्त आणि आदिवासी क्षेत्रांना प्राधान्य">Priority to drought-prone & tribal areas</li>
+          <li data-en="Apply: local Agriculture Department / online portal" data-mr="अर्ज: स्थानिक कृषी विभाग / ऑनलाइन पोर्टल">Apply: local Agriculture Dept / online portal</li>
+          <li data-en="Documents: 7/12, Aadhaar, bank passbook" data-mr="कागदपत्रे: 7/12, आधार, बँक पासबुक">Documents: 7/12, Aadhaar, bank passbook</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Nanaji Deshmukh -->
+    <div class="scheme-card reveal">
+      <div class="scheme-header" onclick="toggleScheme(this)">
+        <span class="scheme-badge badge-state">Maharashtra</span>
+        <div class="scheme-title" data-en="Nanaji Deshmukh Krishi Sanjivani Prakalpa (PoCRA)" data-mr="नानाजी देशमुख कृषी संजीवनी प्रकल्प (PoCRA)">Nanaji Deshmukh Krishi Sanjivani Prakalpa (PoCRA)</div>
+        <span class="scheme-toggle">▼</span>
+      </div>
+      <div class="scheme-body">
+        <p data-en="PoCRA (Project on Climate Resilient Agriculture) is a ₹4,000 crore World Bank-supported project in Maharashtra focused on making farming viable in 5,142 villages across 15 climate-vulnerable districts of Vidarbha and Marathwada. The project supports adoption of climate-resilient agricultural practices, micro-irrigation, soil health improvement, and crop diversification. Individual farmers receive subsidies on soil testing, drip/sprinkler irrigation, polyhouse construction, agri-processing units, and value-chain development. The project has already benefited over 5 lakh farm families." data-mr="PoCRA (हवामान-लवचिक शेतीसाठी प्रकल्प) हा महाराष्ट्रातील ₹4,000 कोटींचा जागतिक बँक-समर्थित प्रकल्प आहे जो विदर्भ आणि मराठवाड्याच्या 15 हवामान-संवेदनशील जिल्ह्यांमधील 5,142 गावांमध्ये शेती व्यवहार्य बनवण्यावर लक्ष केंद्रित करतो.">PoCRA is a ₹4,000 crore World Bank-supported project benefiting 5,142 villages in 15 drought-vulnerable districts. Benefits include subsidized drip/sprinkler systems, polyhouse construction, soil testing, weather stations, and value-chain support. Over 5 lakh farm families already benefited. Active until 2025 with possible extension.</p>
+        <h3>Key Interventions</h3>
+        <ul class="benefit-list">
+          <li data-en="Micro-irrigation: 55% subsidy for marginal farmers" data-mr="सूक्ष्म सिंचन: सीमांत शेतकऱ्यांसाठी 55% अनुदान">Micro-irrigation: 55% subsidy for marginal farmers</li>
+          <li data-en="Polyhouse / Shadenet house construction support" data-mr="पॉलीहाऊस / शेडनेट हाऊस बांधकाम सहाय्य">Polyhouse / Shadenet house construction support</li>
+          <li data-en="Soil health cards and testing support" data-mr="माती आरोग्य कार्ड आणि चाचणी सहाय्य">Soil health cards and testing support</li>
+          <li data-en="Farm-level weather stations (AWS)" data-mr="शेत-पातळी हवामान केंद्रे (AWS)">Farm-level weather stations (AWS)</li>
+          <li data-en="Cluster-based FPO formation support" data-mr="क्लस्टर-आधारित FPO निर्मिती सहाय्य">Cluster-based FPO formation support</li>
+          <li data-en="Agri-processing & cold chain infrastructure" data-mr="कृषी-प्रक्रिया आणि कोल्ड चेन पायाभूत सुविधा">Agri-processing & cold chain infrastructure</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- e-NAM -->
+    <div class="scheme-card reveal">
+      <div class="scheme-header" onclick="toggleScheme(this)">
+        <span class="scheme-badge badge-central">Central</span>
+        <div class="scheme-title" data-en="e-NAM — National Agriculture Market" data-mr="e-NAM — राष्ट्रीय कृषी बाजार">e-NAM — National Agriculture Market</div>
+        <span class="scheme-toggle">▼</span>
+      </div>
+      <div class="scheme-body">
+        <p data-en="e-NAM (Electronic National Agriculture Market) is a pan-India electronic trading portal that networks existing APMC mandis to create a unified national market for agricultural commodities. Launched in April 2016, e-NAM enables farmers to sell their produce through transparent price discovery and competitive bidding from traders across the country, eliminating middlemen and ensuring farmers receive fair market prices. Over 1,000 mandis across 18 states are integrated on the platform, with over 1.73 crore farmers and 1.68 lakh traders registered." data-mr="e-NAM (इलेक्ट्रॉनिक राष्ट्रीय कृषी बाजार) हे एक अखिल भारत इलेक्ट्रॉनिक ट्रेडिंग पोर्टल आहे जे कृषी वस्तूंसाठी एकीकृत राष्ट्रीय बाजार तयार करण्यासाठी विद्यमान APMC मंड्यांना जोडते.">e-NAM (launched April 2016) networks 1,000+ mandis across 18 states, with 1.73 crore farmers and 1.68 lakh traders registered. Farmers upload produce quality data; traders bid online from across India. This eliminates multiple middlemen layers and ensures competitive price discovery. Integration with logistics platforms enables doorstep pickup.</p>
+        <h3>Benefits for Farmers</h3>
+        <ul class="benefit-list">
+          <li data-en="Direct price discovery without commission agents" data-mr="कमिशन एजंटशिवाय थेट किंमत शोध">Direct price discovery without commission agents</li>
+          <li data-en="Online bidding from traders across India" data-mr="भारतभर व्यापाऱ्यांकडून ऑनलाइन बोली">Online bidding from traders across India</li>
+          <li data-en="Quality testing labs at APMC mandis" data-mr="APMC मंड्यांमध्ये गुणवत्ता चाचणी प्रयोगशाळा">Quality testing labs at APMC mandis</li>
+          <li data-en="Payment directly to farmer's bank account" data-mr="थेट शेतकऱ्याच्या बँक खात्यात पैसे">Payment directly to farmer's bank account</li>
+          <li data-en="Logistics support for produce transport" data-mr="उत्पादन वाहतुकीसाठी लॉजिस्टिक्स सहाय्य">Logistics support for produce transport</li>
+          <li data-en="Farmer registration free at any e-NAM mandi" data-mr="कोणत्याही e-NAM मंडीवर शेतकरी नोंदणी मोफत">Farmer registration is free</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="section-divider"></div>
+
+<!-- AGRITECH / DASHBOARD -->
+<section id="agritech">
+  <div class="section-container">
+    <div class="section-header reveal">
+      <div class="section-eyebrow" data-en="Smart Farming Intelligence" data-mr="स्मार्ट शेती बुद्धिमत्ता">Smart Farming Intelligence</div>
+      <h2 class="section-title" data-en="Climate & Agritech Insights" data-mr="हवामान आणि अ‍ॅग्रीटेक अंतर्दृष्टी">Climate & Agritech Insights</h2>
+      <p class="section-subtitle" data-en="Regional weather advisories, seasonal crop calendars, and affordable IoT farming blueprints tailored for Indian conditions." data-mr="भारतीय परिस्थितींसाठी तयार केलेले प्रादेशिक हवामान सल्ले, हंगामी पीक दिनदर्शिका आणि परवडणारे IoT शेती आराखडे.">Regional weather advisories, seasonal crop calendars, and affordable IoT farming blueprints.</p>
+    </div>
+
+    <!-- WEATHER WIDGET -->
+    <div class="weather-widget reveal">
+      <div class="weather-title">🌤️ <span data-en="Regional Weather Advisory" data-mr="प्रादेशिक हवामान सल्ला">Regional Weather Advisory</span></div>
+      <div class="region-tabs">
+        <button class="region-tab active" onclick="setRegion(this,'maharashtra')">Maharashtra</button>
+        <button class="region-tab" onclick="setRegion(this,'punjab')">Punjab</button>
+        <button class="region-tab" onclick="setRegion(this,'karnataka')">Karnataka</button>
+        <button class="region-tab" onclick="setRegion(this,'up')">Uttar Pradesh</button>
+      </div>
+      <div id="weather-data">
+        <div class="weather-grid">
+          <div class="weather-day"><div class="day">Today</div><div class="icon">⛅</div><div class="temp">32°C / 24°C</div><div class="condition">Partly Cloudy</div></div>
+          <div class="weather-day"><div class="day">Tomorrow</div><div class="icon">🌧️</div><div class="temp">28°C / 22°C</div><div class="condition">Light Rain</div></div>
+          <div class="weather-day"><div class="day">Day 3</div><div class="icon">🌩️</div><div class="temp">27°C / 21°C</div><div class="condition">Thunderstorm</div></div>
+          <div class="weather-day"><div class="day">Day 4</div><div class="icon">☀️</div><div class="temp">33°C / 25°C</div><div class="condition">Sunny</div></div>
+        </div>
+        <p style="color:var(--gold);margin-top:1.5rem;font-size:0.9rem;" data-en="⚠️ Advisory: Rain expected in the next 48 hours. Avoid foliar spray. Check drainage in low-lying fields. Ideal for sowing Kharif legumes after rain." data-mr="⚠️ सल्ला: पुढील 48 तासांत पाऊस अपेक्षित. पाने फवारणी टाळा. सखल भागातील शेतांमध्ये ड्रेनेज तपासा. पावसानंतर खरीप शेंगवर्गीय पिकांच्या पेरणीसाठी योग्य.">⚠️ Advisory: Rain expected in the next 48 hours. Avoid foliar spray. Check drainage in low-lying fields. Ideal for sowing Kharif legumes after rain.</p>
+      </div>
+    </div>
+
+    <!-- CROP CALENDAR -->
+    <div class="crop-calendar reveal">
+      <div class="crop-calendar-title">📅 <span data-en="Seasonal Crop Calendar — Maharashtra" data-mr="हंगामी पीक दिनदर्शिका — महाराष्ट्र">Seasonal Crop Calendar — Maharashtra</span></div>
+      <div class="calendar-row"><div class="crop-name">🌾 Soybean</div><div class="calendar-bar-track"><div class="calendar-bar" style="left:41%;width:25%;background:linear-gradient(90deg,#52b788,#74c69d)">Jun–Sep</div></div></div>
+      <div class="calendar-row"><div class="crop-name">🌽 Cotton</div><div class="calendar-bar-track"><div class="calendar-bar" style="left:41%;width:33%;background:linear-gradient(90deg,#d4a017,#e8a020)">Jun–Oct</div></div></div>
+      <div class="calendar-row"><div class="crop-name">🧅 Onion (Rabi)</div><div class="calendar-bar-track"><div class="calendar-bar" style="left:75%;width:25%;background:linear-gradient(90deg,#74c69d,#b7e4c7)">Oct–Jan</div></div></div>
+      <div class="calendar-row"><div class="crop-name">🍅 Tomato</div><div class="calendar-bar-track"><div class="calendar-bar" style="left:58%;width:33%;background:linear-gradient(90deg,#e07070,#c0392b)">Aug–Dec</div></div></div>
+      <div class="calendar-row"><div class="crop-name">🌾 Wheat (Rabi)</div><div class="calendar-bar-track"><div class="calendar-bar" style="left:75%;width:25%;background:linear-gradient(90deg,#e8a020,#d4a017)">Oct–Feb</div></div></div>
+      <div class="calendar-row"><div class="crop-name">🍇 Grapes</div><div class="calendar-bar-track"><div class="calendar-bar" style="left:8%;width:25%;background:linear-gradient(90deg,#9b59b6,#8e44ad)">Feb–May</div></div></div>
+      <div class="calendar-row"><div class="crop-name">🌸 Turmeric</div><div class="calendar-bar-track"><div class="calendar-bar" style="left:33%;width:50%;background:linear-gradient(90deg,#f39c12,#d68910)">May–Dec</div></div></div>
+      <p style="color:var(--mist);font-size:0.8rem;margin-top:1rem;" data-en="Bar positions indicate sowing-to-harvest window across the 12-month calendar." data-mr="बार स्थाने 12 महिन्यांच्या कॅलेंडरमध्ये पेरणी ते कापणी खिडकी दर्शवतात.">Bar positions indicate sowing-to-harvest window across the 12-month calendar.</p>
+    </div>
+
+    <!-- DASHBOARD QUICK STATS -->
+    <div class="dashboard-grid reveal">
+      <div class="dash-card">
+        <div class="dash-card-icon">🌡️</div>
+        <div class="dash-card-title" data-en="Heat Stress Alert" data-mr="उष्णता ताण सूचना">Heat Stress Alert</div>
+        <div class="dash-card-body">
+          <p data-en="Temperature exceeds 35°C in Vidarbha this week. Apply mulching immediately. Irrigate in the early morning (5–7 AM) and avoid irrigation between 11 AM–3 PM." data-mr="या आठवड्यात विदर्भात तापमान 35°C पेक्षा जास्त. ताबडतोब आच्छादन लावा. सकाळी लवकर (5–7 AM) सिंचन करा.">Temperature exceeds 35°C in Vidarbha. Apply mulching immediately. Irrigate early morning (5–7 AM). Avoid irrigation 11 AM–3 PM. Consider shade nets for vegetable crops.</p>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon">💧</div>
+        <div class="dash-card-title" data-en="Soil Moisture Status" data-mr="माती ओलावा स्थिती">Soil Moisture Status</div>
+        <div class="dash-card-body">
+          <p data-en="Based on last 7-day rainfall data, Marathwada has 60–70% field capacity. Konkan coast is waterlogged — ensure drainage channels are clear to prevent root rot in standing crops." data-mr="मागील 7 दिवसांच्या पावसाच्या आकडेवारीनुसार, मराठवाड्यात 60–70% क्षेत्र क्षमता आहे. कोकण किनारपट्टी जलमग्न आहे.">Marathwada: 60–70% field capacity — good for planting. Konkan coast: waterlogged — clear drainage channels to prevent root rot. Western Maharashtra: ideal moisture for Kharif sowing.</p>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon">🦗</div>
+        <div class="dash-card-title" data-en="Pest Warning" data-mr="कीड चेतावणी">Pest Warning</div>
+        <div class="dash-card-body">
+          <p data-en="Fall Armyworm (FAW) reported in Jalgaon and Amravati maize fields. Use pheromone traps at 5 per acre. Apply Spinetoram 11.7 SC at 100 ml per acre if economic threshold exceeded." data-mr="जळगाव आणि अमरावती मक्याच्या शेतांमध्ये फॉल आर्मीवर्म (FAW) आढळले. प्रति एकर 5 फेरोमोन सापळे वापरा.">Fall Armyworm reported in Jalgaon & Amravati maize. Use pheromone traps at 5/acre. Apply Spinetoram 11.7 SC at 100 ml/acre if threshold exceeded. Scout fields weekly.</p>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon">🌧️</div>
+        <div class="dash-card-title" data-en="Monsoon Outlook" data-mr="मान्सून अंदाज">Monsoon Outlook</div>
+        <div class="dash-card-body">
+          <p data-en="IMD forecast: Normal to above-normal monsoon for Maharashtra and Madhya Pradesh. Expect 102–108% of long period average. Prepare sowing calendar accordingly for Kharif 2025." data-mr="IMD अंदाज: महाराष्ट्र आणि मध्य प्रदेशसाठी सामान्य ते सामान्यपेक्षा जास्त मान्सून. दीर्घ कालावधी सरासरीच्या 102–108% अपेक्षित.">IMD: Normal to above-normal monsoon for Maharashtra and MP — 102–108% of long period average expected. Excellent sowing conditions for Kharif 2025. Prepare seeds and inputs in advance.</p>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon">📊</div>
+        <div class="dash-card-title" data-en="Market Price Update" data-mr="बाजार भाव अद्यतन">Market Price Update</div>
+        <div class="dash-card-body">
+          <p data-en="Solapur Onion Mandi: ₹1,200–₹1,800/quintal. Nagpur Orange: ₹40–₹80/kg. Pune Tomato: ₹25–₹50/kg. Cotton Akola: ₹6,200–₹7,800/quintal (MSP ₹6,620). Check e-NAM for live rates." data-mr="सोलापूर कांदा मंडी: ₹1,200–₹1,800/क्विंटल. नागपूर संत्रा: ₹40–₹80/किलो. पुणे टोमॅटो: ₹25–₹50/किलो. कापूस अकोला: ₹6,200–₹7,800/क्विंटल.">Solapur Onion: ₹1,200–₹1,800/qtl. Nagpur Orange: ₹40–₹80/kg. Pune Tomato: ₹25–₹50/kg. Cotton (Akola): ₹6,200–₹7,800/qtl (MSP ₹6,620). Check e-NAM for live rates.</p>
+        </div>
+      </div>
+      <div class="dash-card">
+        <div class="dash-card-icon">🚜</div>
+        <div class="dash-card-title" data-en="Equipment Rental Alert" data-mr="उपकरण भाडे सूचना">Equipment Rental Alert</div>
+        <div class="dash-card-body">
+          <p data-en="High demand for power weeders and paddy transplanters in Konkan region. Book 15 days in advance via Custom Hiring Centres (CHC). CHC portals: chcfarm.in for Maharashtra. Average rental: ₹800–₹2,000/day." data-mr="कोकण प्रदेशात पॉवर वीडर आणि पॅडी ट्रान्सप्लांटरला जास्त मागणी. सानुकूल भाडे केंद्रे (CHC) द्वारे 15 दिवस आधी बुक करा.">High demand for power weeders and paddy transplanters in Konkan. Book 15 days ahead via CHC portals (chcfarm.in). Average rental: ₹800–₹2,000/day. Mobile app: Krishi Yantra app for booking.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- IOT BLUEPRINTS -->
+    <h3 style="color:var(--spring);font-family:'Playfair Display',serif;font-size:1.4rem;margin:3rem 0 1.5rem;text-align:center;" data-en="💡 Affordable IoT Farm Setup Blueprints" data-mr="💡 परवडणारे IoT फार्म सेटअप आराखडे">💡 Affordable IoT Farm Setup Blueprints</h3>
+    <div class="iot-grid reveal">
+      <div class="iot-blueprint">
+        <div class="iot-title">📡 Starter IoT Kit — ₹5,000–₹15,000</div>
+        <div class="iot-step"><div class="iot-step-num">1</div><div class="iot-step-body"><strong>ESP8266 / Arduino Uno</strong> — Microcontroller brain of your farm sensor network. Cost: ₹200–₹500. Programs soil moisture, temperature, and relay control.</div></div>
+        <div class="iot-step"><div class="iot-step-num">2</div><div class="iot-step-body"><strong>Soil Moisture Sensor (Capacitive)</strong> — Accurately measures field moisture. Cost: ₹150–₹400 each. Place at 2–3 depths per plot for complete profile.</div></div>
+        <div class="iot-step"><div class="iot-step-num">3</div><div class="iot-step-body"><strong>DHT22 Temperature/Humidity Sensor</strong> — Monitors microclimate. Cost: ₹150–₹300. Install in crop canopy and near soil surface.</div></div>
+        <div class="iot-step"><div class="iot-step-num">4</div><div class="iot-step-body"><strong>5V Relay Module + Solenoid Valve</strong> — Automates irrigation on/off based on soil moisture threshold. Cost: ₹200–₹600 set.</div></div>
+        <div class="iot-step"><div class="iot-step-num">5</div><div class="iot-step-body"><strong>GSM Module (SIM800L) / WiFi</strong> — Sends SMS alerts or connects to Blynk / ThingSpeak cloud dashboard. Cost: ₹300–₹800.</div></div>
+        <div class="iot-step"><div class="iot-step-num">6</div><div class="iot-step-body"><strong>Solar Panel (6W) + Battery</strong> — Powers the entire system without grid electricity. Cost: ₹800–₹2,000. Lasts 3+ days without sun.</div></div>
+      </div>
+      <div class="iot-blueprint">
+        <div class="iot-title">🏭 Advanced Commercial IoT — ₹50,000–₹2,00,000</div>
+        <div class="iot-step"><div class="iot-step-num">1</div><div class="iot-step-body"><strong>Raspberry Pi 4 / Industrial PLC</strong> — Handles multi-zone sensing, data logging, and automated decision-making. Cost: ₹3,000–₹15,000.</div></div>
+        <div class="iot-step"><div class="iot-step-num">2</div><div class="iot-step-body"><strong>Automated Weather Station (AWS)</strong> — Measures rainfall, wind, solar radiation, and humidity on-farm. Cost: ₹15,000–₹60,000. Links to farm management software.</div></div>
+        <div class="iot-step"><div class="iot-step-num">3</div><div class="iot-step-body"><strong>Drip Automation Controller</strong> — Multi-zone timer and sensor-based drip control. Brands: Netafim, Jain Irrigation, LEHR. Cost: ₹8,000–₹40,000.</div></div>
+        <div class="iot-step"><div class="iot-step-num">4</div><div class="iot-step-body"><strong>Drone Integration</strong> — Use for crop health monitoring (NDVI mapping), variable-rate spraying, and yield estimation. Rental: ₹400–₹600/acre. Own: ₹5–₹12 lakhs.</div></div>
+        <div class="iot-step"><div class="iot-step-num">5</div><div class="iot-step-body"><strong>Farm Management Software</strong> — Fasal, DeHaat, CropIn, or KhetiGaadi apps integrate IoT data with market prices, advisories, and financial planning. Monthly: ₹500–₹3,000.</div></div>
+        <div class="iot-step"><div class="iot-step-num">6</div><div class="iot-step-body"><strong>CCTV + AI Monitoring</strong> — 4G solar cameras with AI crop disease detection. Alert sent to phone when disease or pest spotted. Cost: ₹5,000–₹25,000/camera.</div></div>
+      </div>
+    </div>
+
+    <!-- HELPFUL APPS -->
+    <div style="margin-top:3rem;" class="reveal">
+      <h3 style="color:var(--spring);font-family:'Playfair Display',serif;font-size:1.2rem;margin-bottom:1.5rem;text-align:center;" data-en="📱 Must-Have Agri Apps for Indian Farmers" data-mr="📱 भारतीय शेतकऱ्यांसाठी आवश्यक कृषी अ‍ॅप्स">📱 Must-Have Agri Apps for Indian Farmers</h3>
+      <div class="dashboard-grid">
+        <div class="dash-card"><div class="dash-card-icon">📲</div><div class="dash-card-title">Kisan Suvidha</div><div class="dash-card-body"><p data-en="Official govt app by DAC&FW. Weather, market prices, plant protection, soil testing centres, agri inputs dealers. Available in 13 languages." data-mr="DAC&FW चे अधिकृत सरकारी अ‍ॅप. हवामान, बाजार भाव, वनस्पती संरक्षण, माती चाचणी केंद्रे. 13 भाषांमध्ये उपलब्ध.">Official govt app. Weather, market prices, plant protection, soil testing, agri-input dealers. Available in 13 languages including Marathi.</p></div></div>
+        <div class="dash-card"><div class="dash-card-icon">🌾</div><div class="dash-card-title">Fasal App</div><div class="dash-card-body"><p data-en="AI-powered crop advisory platform. Uses hyperlocal weather data + crop models to give precise farm-level advisories. Subscription-based. Used by 5 lakh+ farmers." data-mr="AI-चालित पीक सल्ला व्यासपीठ. अचूक शेत-पातळी सल्ल्यांसाठी हायपरलोकल हवामान डेटा + पीक मॉडेल वापरते. 5 लाख+ शेतकऱ्यांद्वारे वापरले.">AI-powered hyperlocal crop advisory. Farm-level weather + crop models = precise pest and irrigation advisories. Used by 5 lakh+ farmers across India.</p></div></div>
+        <div class="dash-card"><div class="dash-card-icon">🤖</div><div class="dash-card-title">DeHaat</div><div class="dash-card-body"><p data-en="End-to-end agri platform: seeds, fertilizers, advisory, market linkage, credit. DeHaat's AI chatbot answers crop queries in Hindi and regional languages. Over 10 lakh farmers active." data-mr="संपूर्ण कृषी व्यासपीठ: बियाणे, खते, सल्ला, बाजार जोडणी, क्रेडिट. 10 लाख+ शेतकरी सक्रिय.">End-to-end platform: seeds, fertilizers, advisory, market linkage, credit. AI chatbot in Hindi + regional languages. 10 lakh+ active farmers.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <h3>🌿 KrishiVision</h3>
+      <p data-en="India's premier bilingual farming knowledge platform — bridging traditional wisdom with modern agricultural science for every Indian farmer." data-mr="भारताचे प्रमुख द्विभाषिक शेती ज्ञान व्यासपीठ — प्रत्येक भारतीय शेतकऱ्यासाठी पारंपरिक ज्ञान आणि आधुनिक कृषी विज्ञान यांना जोडणे.">India's premier bilingual farming knowledge platform — bridging traditional wisdom with modern agricultural science for every Indian farmer.</p>
+      <p style="margin-top:1rem;font-size:0.82rem;" data-en="Information compiled from ICAR, NABARD, Ministry of Agriculture, Maharashtra Government, and leading agricultural research institutions." data-mr="ICAR, NABARD, कृषी मंत्रालय, महाराष्ट्र सरकार आणि आघाडीच्या कृषी संशोधन संस्थांकडून संकलित माहिती.">Information compiled from ICAR, NABARD, Ministry of Agriculture & Maharashtra Government.</p>
+    </div>
+    <div class="footer-links">
+      <h4 data-en="Sections" data-mr="विभाग">Sections</h4>
+      <a href="#techniques" data-en="Modern Techniques" data-mr="आधुनिक तंत्रे">Modern Techniques</a>
+      <a href="#schemes" data-en="Govt Schemes" data-mr="सरकारी योजना">Govt Schemes</a>
+      <a href="#agritech" data-en="Agritech Dashboard" data-mr="अ‍ॅग्रीटेक डॅशबोर्ड">Agritech Dashboard</a>
+    </div>
+    <div class="footer-links">
+      <h4 data-en="Resources" data-mr="संसाधने">Resources</h4>
+      <a href="https://pmkisan.gov.in" target="_blank">PM-KISAN Portal</a>
+      <a href="https://enam.gov.in" target="_blank">e-NAM Portal</a>
+      <a href="https://icar.org.in" target="_blank">ICAR</a>
+      <a href="https://mahaagri.gov.in" target="_blank" data-en="Maharashtra Agri Dept" data-mr="महाराष्ट्र कृषी विभाग">Maharashtra Agri Dept</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <p data-en="© 2025 KrishiVision. Built for Indian Farmers. All scheme details sourced from official government portals and subject to change. Always verify with local agriculture department." data-mr="© 2025 KrishiVision. भारतीय शेतकऱ्यांसाठी बनवलेले. सर्व योजना तपशील अधिकृत सरकारी पोर्टलमधून घेतले आणि बदलाच्या अधीन. नेहमी स्थानिक कृषी विभागाकडे तपासा.">© 2025 KrishiVision. Built for Indian Farmers. All scheme details sourced from official government portals — always verify with local agriculture department.</p>
+  </div>
+</footer>
+
+<script>
+// ── LANGUAGE ──
+let currentLang = 'en';
+function setLang(lang) {
+  currentLang = lang;
+  document.body.classList.toggle('mr', lang === 'mr');
+  document.getElementById('btn-en').classList.toggle('active', lang === 'en');
+  document.getElementById('btn-mr').classList.toggle('active', lang === 'mr');
+  document.querySelectorAll('[data-en]').forEach(el => {
+    el.textContent = el.getAttribute('data-' + lang) || el.getAttribute('data-en');
+  });
+}
+
+// ── PARTICLES ──
+(function() {
+  const container = document.getElementById('particles');
+  for (let i = 0; i < 30; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    p.style.left = Math.random() * 100 + '%';
+    p.style.width = p.style.height = (2 + Math.random() * 4) + 'px';
+    p.style.animationDuration = (8 + Math.random() * 12) + 's';
+    p.style.animationDelay = (Math.random() * 10) + 's';
+    container.appendChild(p);
+  }
+})();
+
+// ── PROGRESS BAR ──
+window.addEventListener('scroll', () => {
+  const docH = document.documentElement.scrollHeight - window.innerHeight;
+  const pct = (window.scrollY / docH) * 100;
+  document.getElementById('progress').style.width = pct + '%';
+});
+
+// ── REVEAL ON SCROLL ──
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.08 });
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ── ACCORDION ──
+function toggleAccordion(header) {
+  const body = header.nextElementSibling.nextElementSibling; // skip meta
+  // find the body (could be meta then body or just body)
+  let target = header.parentElement.querySelector('.technique-body');
+  const isOpen = target.classList.contains('open');
+  // close all
+  document.querySelectorAll('.technique-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.technique-header').forEach(h => h.classList.remove('open'));
+  if (!isOpen) {
+    target.classList.add('open');
+    header.classList.add('open');
+  }
+}
+
+function toggleScheme(header) {
+  const body = header.parentElement.querySelector('.scheme-body');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.scheme-body').forEach(b => b.classList.remove('open'));
+  document.querySelectorAll('.scheme-header').forEach(h => h.classList.remove('open'));
+  if (!isOpen) {
+    body.classList.add('open');
+    header.classList.add('open');
+  }
+}
+
+// ── REGION ──
+const regionData = {
+  maharashtra: {
+    days: [
+      {day:'Today', icon:'⛅', temp:'32°C / 24°C', cond:'Partly Cloudy'},
+      {day:'Tomorrow', icon:'🌧️', temp:'28°C / 22°C', cond:'Light Rain'},
+      {day:'Day 3', icon:'🌩️', temp:'27°C / 21°C', cond:'Thunderstorm'},
+      {day:'Day 4', icon:'☀️', temp:'33°C / 25°C', cond:'Sunny'},
+    ],
+    advisory: '⚠️ Advisory: Rain expected in next 48 hrs. Avoid foliar spray. Check low-field drainage. Ideal for Kharif legume sowing after rain.'
+  },
+  punjab: {
+    days: [
+      {day:'Today', icon:'☀️', temp:'38°C / 26°C', cond:'Hot & Sunny'},
+      {day:'Tomorrow', icon:'🌤️', temp:'36°C / 25°C', cond:'Clear Sky'},
+      {day:'Day 3', icon:'🌥️', temp:'33°C / 23°C', cond:'Hazy'},
+      {day:'Day 4', icon:'⛅', temp:'32°C / 24°C', cond:'Partly Cloudy'},
+    ],
+    advisory: '⚠️ Advisory: Heat wave conditions. Irrigate wheat/paddy fields in early morning. Cover transplanted seedlings. Monitor for stem borer in paddy.'
+  },
+  karnataka: {
+    days: [
+      {day:'Today', icon:'🌧️', temp:'26°C / 19°C', cond:'Heavy Rain'},
+      {day:'Tomorrow', icon:'🌧️', temp:'25°C / 18°C', cond:'Moderate Rain'},
+      {day:'Day 3', icon:'⛅', temp:'27°C / 20°C', cond:'Partly Cloudy'},
+      {day:'Day 4', icon:'🌤️', temp:'29°C / 21°C', cond:'Mostly Clear'},
+    ],
+    advisory: '⚠️ Advisory: Heavy rain in coastal Karnataka & Malnad. Drain waterlogged arecanut gardens. Ragi sowing window open in Deccan plateau post-rain.'
+  },
+  up: {
+    days: [
+      {day:'Today', icon:'🌤️', temp:'35°C / 27°C', cond:'Hazy Sun'},
+      {day:'Tomorrow', icon:'⛅', temp:'33°C / 25°C', cond:'Partly Cloudy'},
+      {day:'Day 3', icon:'🌦️', temp:'30°C / 24°C', cond:'Scattered Showers'},
+      {day:'Day 4', icon:'🌧️', temp:'28°C / 23°C', cond:'Rainy'},
+    ],
+    advisory: '⚠️ Advisory: Pre-monsoon showers expected. Complete sugarcane earthing up. Good conditions for kharif maize and arhar sowing in eastern UP.'
+  }
+};
+
+function setRegion(btn, region) {
+  document.querySelectorAll('.region-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  const data = regionData[region];
+  const grid = document.querySelector('.weather-grid');
+  grid.innerHTML = data.days.map(d => `
+    <div class="weather-day">
+      <div class="day">${d.day}</div>
+      <div class="icon">${d.icon}</div>
+      <div class="temp">${d.temp}</div>
+      <div class="condition">${d.cond}</div>
+    </div>`).join('');
+  document.querySelector('#weather-data p').textContent = data.advisory;
+}
+
+// ── SMOOTH OPEN FIRST ──
+document.addEventListener('DOMContentLoaded', () => {
+  // Open first technique and scheme
+  const firstTH = document.querySelector('.technique-header');
+  if (firstTH) {
+    const body = firstTH.parentElement.querySelector('.technique-body');
+    if (body) { body.classList.add('open'); firstTH.classList.add('open'); }
+  }
+});
+</script>
+</body>
+</html>
